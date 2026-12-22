@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Ali Mahmoud Youssef. Senior designer and developer in Cairo: brand, product, web, 3D, motion and print. Portfolio and CV.">
+<title>Ali Mahmoud Youssef · Portfolio and CV</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body class="home">
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#/"><img src="logo.svg" alt="" width="40" height="29"><span>Ali Mahmoud Youssef</span></a>
+  <nav aria-label="Main">
+    <a href="#/work" data-go="work">Work</a>
+    <a href="#/timeline" data-go="timeline">Timeline</a>
+    <a href="#about" data-go="about">About</a>
+    <a href="#contact" data-go="contact">Contact</a>
+    <a class="cvlink" href="cv/Ali-Mahmoud-Youssef_CV.pdf" download>CV ↓</a>
+  </nav>
+</header>
+<main id="app"></main>
+<footer><span>© Ali Mahmoud Youssef · Cairo</span><span class="mono">Designed and built by me</span></footer>
+<dialog id="light"><button class="x" aria-label="Close">Close</button><button class="nav prev" aria-label="Previous">‹</button><img alt=""><button class="nav next" aria-label="Next">›</button></dialog>
+<dialog id="ed"></dialog>
+<script src="projects.js"></script>
+<script src="books.js"></script>
+<script src="timeline.js"></script>
+<script type="module">import {initHero,initFigure} from "./hero.js"; window.initHero=initHero; window.initFigure=initFigure; dispatchEvent(new Event("hero-ready"));</script>
+<script src="app.js"></script>
+</body>
+</html>

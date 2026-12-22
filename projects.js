@@ -1,0 +1,875 @@
+window.CATS=[["product", "Product and UI/UX"], ["code", "Websites and apps"], ["brand", "Branding"], ["pack", "Packaging"], ["3d", "3D and exhibitions"], ["print", "Print and editorial"], ["social", "Campaigns and social"]];
+window.PROJECTS=[
+ {
+  "id": "realforsa",
+  "title": "RealForsa",
+  "cat": "product",
+  "year": "2024 – 2025",
+  "role": "Senior Product Designer, Takamol Advanced",
+  "cover": "realforsa-landing",
+  "summary": "Real-estate investment platform for the Saudi market: landing, listings and property pages, in Arabic. Part of the design system shared with Real Investment.",
+  "tags": [
+   "Web app",
+   "Arabic RTL",
+   "Design system",
+   "User research"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Screens",
+    "items": [
+     "realforsa-landing",
+     "realforsa-home",
+     "realforsa-listing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "realin",
+  "title": "Real Investment (Real In)",
+  "cat": "product",
+  "year": "2024 – 2025",
+  "role": "Senior Product Designer, Takamol Advanced",
+  "cover": "realin-home",
+  "summary": "Property marketing platform with 360° tours, plus the pitch slides that explain it.",
+  "tags": [
+   "Web app",
+   "Arabic RTL"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Screens",
+    "items": [
+     "realin-home",
+     "realin-deck"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "logomod",
+  "title": "Logo Modernism study",
+  "cat": "code",
+  "also": [
+   "brand"
+  ],
+  "year": "",
+  "role": "Own project",
+  "ai": true,
+  "cover": "logomod-2",
+  "summary": "69 classic marks redrawn as animated compass-and-ruler constructions in SVG and JavaScript, produced with an AI agent workflow.",
+  "tags": [
+   "Design + code",
+   "SVG",
+   "Animation"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Constructions",
+    "items": [
+     "logomod-2",
+     "logomod-1",
+     "logomod-3"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "linqueo",
+  "title": "Linqueo",
+  "cat": "code",
+  "also": [
+   "product",
+   "brand"
+  ],
+  "year": "",
+  "role": "Own product",
+  "summary": "NFC digital profile-card product with its own design system.",
+  "tags": [
+   "Next.js",
+   "TypeScript",
+   "PostgreSQL"
+  ],
+  "blocks": [
+   {
+    "type": "video",
+    "label": "Launch video",
+    "items": [
+     {
+      "name": "Launch",
+      "src": "linqueo-launch",
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "poster": "linqueo-launch"
+ },
+ {
+  "id": "adsblck",
+  "title": "ADSBLCK",
+  "cat": "code",
+  "year": "",
+  "role": "Own product",
+  "summary": "Ad, tracker and scam blocker for Android and Chrome, released as a public beta.",
+  "tags": [
+   "Android",
+   "Chrome"
+  ],
+  "blocks": []
+ },
+ {
+  "id": "centramail",
+  "title": "Centra Mail",
+  "cat": "code",
+  "year": "",
+  "role": "Own product",
+  "summary": "Desktop HTML mail client with an installer.",
+  "tags": [
+   "Electron",
+   "Desktop"
+  ],
+  "blocks": []
+ },
+ {
+  "id": "snapreel",
+  "title": "SnapReel",
+  "cat": "code",
+  "year": "",
+  "role": "Own product",
+  "summary": "Screen capture, recording and editing suite for Windows.",
+  "tags": [
+   "C#/.NET",
+   "Desktop"
+  ],
+  "blocks": []
+ },
+ {
+  "id": "devtools",
+  "title": "Local Dev Hub and Studio Explorer",
+  "cat": "code",
+  "year": "",
+  "role": "Own product",
+  "summary": "Windows tools for my own workflow: a one-click PHP and MariaDB local environment, and a file explorer with previews for design, 3D and database files.",
+  "tags": [
+   "Python",
+   "JavaScript",
+   "Windows"
+  ],
+  "blocks": []
+ },
+ {
+  "id": "zainsite",
+  "title": "zainexhibitions.com",
+  "cat": "code",
+  "year": "",
+  "role": "",
+  "summary": "Bilingual company website for Zain Exhibitions.",
+  "tags": [
+   "Website",
+   "Arabic + English"
+  ],
+  "blocks": []
+ },
+ {
+  "id": "nexora",
+  "title": "Nexora",
+  "cat": "brand",
+  "year": "2026",
+  "role": "Freelance",
+  "ai": true,
+  "cover": "nexora-key",
+  "summary": "Brand strategy and identity for a real-estate brokerage: mark, tagline lockup, brand book, stationery and office signage.",
+  "tags": [
+   "Identity",
+   "Brand book",
+   "Signage"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Identity",
+    "items": [
+     "nexora-logo",
+     "nexora-key",
+     "nexora-sign",
+     "nexora-iso"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "damora",
+  "title": "Damora & iBuild",
+  "cat": "brand",
+  "also": [
+   "social"
+  ],
+  "year": "2025 – 2026",
+  "role": "Art Director, Damora & iBuild",
+  "ai": true,
+  "cover": "damora-30",
+  "summary": "Master brand guidelines for a property developer and its building arm, campaign art direction, and directed photo and video shoots.",
+  "tags": [
+   "Guidelines",
+   "Campaign",
+   "Art direction"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Brand",
+    "items": [
+     "damora-logo",
+     "damora-gold"
+    ]
+   },
+   {
+    "type": "gallery",
+    "label": "Campaigns",
+    "items": [
+     "damora-30",
+     "damora-social-1",
+     "damora-social-2",
+     "damora-mall"
+    ]
+   },
+   {
+    "type": "gallery",
+    "label": "iBuild",
+    "items": [
+     "ibuild-update",
+     "ibuild-newyear"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "zawaya",
+  "title": "Zawaya",
+  "cat": "brand",
+  "also": [
+   "print",
+   "social"
+  ],
+  "year": "2024",
+  "role": "Art Director, Zawaya",
+  "cover": "zawaya-cover",
+  "summary": "Rebrand, stationery, print and social campaigns, plus Property Road Show event materials.",
+  "tags": [
+   "Rebrand",
+   "Stationery"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Rebrand",
+    "items": [
+     "zawaya-cover",
+     "zawaya-logo",
+     "zawaya-campaign",
+     "zawaya-stationery"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "centro",
+  "title": "Centro Real Estate",
+  "cat": "brand",
+  "also": [
+   "print",
+   "social"
+  ],
+  "year": "2022 – 2024",
+  "role": "Senior Graphic Designer, Centro Real Estate",
+  "cover": "centro-campaign",
+  "summary": "Branding, identity and marketing design across residential and commercial property launches.",
+  "tags": [
+   "Identity",
+   "Pattern",
+   "Campaign"
+  ],
+  "blocks": [
+   {
+    "type": "book",
+    "label": "Brand book",
+    "items": [
+     {
+      "name": "Brand book",
+      "key": "centro"
+     }
+    ]
+   },
+   {
+    "type": "gallery",
+    "label": "Stationery",
+    "items": [
+     "centro-stationery-1",
+     "centro-stationery-2",
+     "centro-stationery-3",
+     "centro-stationery-4",
+     "centro-stationery-5",
+     "centro-stationery-6"
+    ]
+   },
+   {
+    "type": "gallery",
+    "label": "Campaign",
+    "items": [
+     "centro-campaign",
+     "centro-social"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ingenious",
+  "title": "Ingenious",
+  "cat": "brand",
+  "year": "2021 – 2022",
+  "role": "Senior Graphic Designer, Green Diamond group",
+  "cover": "ingenious-stationery",
+  "summary": "Identity and stationery system: mark, letterhead, notebooks and screens.",
+  "tags": [
+   "Identity",
+   "Stationery"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Identity",
+    "items": [
+     "ingenious-stationery",
+     "ingenious-notebook"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "easyway",
+  "title": "Easy Way Contracting",
+  "cat": "brand",
+  "year": "",
+  "role": "",
+  "cover": "easyway-brand",
+  "summary": "Identity for a general contractor: monogram, pattern, business cards and site gear.",
+  "tags": [
+   "Identity",
+   "Pattern"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Identity",
+    "items": [
+     "easyway-brand",
+     "easyway-grid",
+     "easyway-outline"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "logofolio",
+  "title": "Logofolio, vol. 01",
+  "cat": "brand",
+  "year": "",
+  "role": "Mixed clients",
+  "cover": "logofolio-cover",
+  "summary": "A set of marks from different clients, including Adams Contracting.",
+  "tags": [
+   "Logos"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Marks",
+    "items": [
+     "logofolio-cover",
+     "adams-logo",
+     "ssbh-logo"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "velvet",
+  "title": "Velvet Chocolate",
+  "cat": "pack",
+  "also": [
+   "brand"
+  ],
+  "year": "2023 – 2024",
+  "role": "Freelance",
+  "ai": true,
+  "cover": "velvet-bar",
+  "summary": "Chocolate-bar range themed on ancient Egypt: one character per flavour, each with a QR story.",
+  "tags": [
+   "Packaging",
+   "Range design"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Range",
+    "items": [
+     "velvet-bar",
+     "velvet-nefertari",
+     "velvet-anubis",
+     "velvet-cleopatra"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tadla",
+  "title": "Tadla hair care",
+  "cat": "pack",
+  "also": [
+   "3d",
+   "social"
+  ],
+  "year": "2024",
+  "role": "Part-time",
+  "cover": "tadla-3d-shampoo",
+  "summary": "Labels, cartons and a gift box for a hair-care line, 3D models of every bottle so product shots needed no photo shoot, and social posts built on those renders.",
+  "tags": [
+   "Labels",
+   "Gift box",
+   "Product 3D",
+   "Social"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "3D renders",
+    "items": [
+     "tadla-3d-shampoo",
+     "tadla-3d-oil",
+     "tadla-render-1",
+     "tadla-render-2",
+     "tadla-render-3",
+     "tadla-render-4",
+     "tadla-render-5",
+     "tadla-render-6",
+     "tadla-render-7",
+     "tadla-render-8"
+    ]
+   },
+   {
+    "type": "video",
+    "label": "Motion",
+    "items": [
+     {
+      "name": "Product motion 1",
+      "src": "tadla-motion-1",
+      "note": ""
+     },
+     {
+      "name": "Product motion 2",
+      "src": "tadla-motion-2",
+      "note": ""
+     },
+     {
+      "name": "Story reel",
+      "src": "tadla-reel",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "type": "gallery",
+    "label": "Packaging",
+    "items": [
+     "tadla-box",
+     "tadla-pair"
+    ]
+   },
+   {
+    "type": "gallery",
+    "label": "Posts",
+    "items": [
+     "tadla-social-1",
+     "tadla-social-2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "beaulthy",
+  "title": "Beaulthy",
+  "cat": "pack",
+  "also": [
+   "3d",
+   "social"
+  ],
+  "year": "2021 – 2022",
+  "role": "Senior Graphic Designer, Green Diamond group",
+  "cover": "beaulthy-jar-3d",
+  "summary": "Packaging and product visuals for a skin and hair care line: jar and cream pot models carrying the labels, and social posts with some of my own product photography.",
+  "tags": [
+   "Cosmetics",
+   "Product 3D",
+   "Photography"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "3D renders",
+    "items": [
+     "beaulthy-jar-3d",
+     "beaulthy-cream-3d"
+    ]
+   },
+   {
+    "type": "gallery",
+    "label": "Product visuals",
+    "items": [
+     "beaulthy-shot-1",
+     "beaulthy-shot-2",
+     "beaulthy-shot-3",
+     "beaulthy-shot-4",
+     "beaulthy-shot-5",
+     "beaulthy-shot-6",
+     "beaulthy-shot-7",
+     "beaulthy-shot-8"
+    ]
+   },
+   {
+    "type": "gallery",
+    "label": "Artwork and posts",
+    "items": [
+     "beaulthy-dieline",
+     "beaulthy-posts"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "moc",
+  "title": "MOC Conference",
+  "cat": "3d",
+  "also": [
+   "brand"
+  ],
+  "year": "2024",
+  "role": "Freelance, Ministry of Petroleum event",
+  "cover": "moc-stage",
+  "summary": "Stage, booth and wayfinding totems for the Mediterranean Offshore Conference, modelled and rendered in 3D, within its visual identity.",
+  "tags": [
+   "Stage",
+   "Booth",
+   "Wayfinding"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Renders",
+    "items": [
+     "moc-stage",
+     "moc-booth",
+     "moc-totems"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "realestate",
+  "title": "Real estate portfolio deck",
+  "cat": "print",
+  "also": [
+   "brand",
+   "social"
+  ],
+  "year": "",
+  "role": "Mixed employers",
+  "cover": "coldwell-print",
+  "summary": "My real-estate work in one book: Coldwell Banker, Damora, Zawaya, Nexora and Centro.",
+  "tags": [
+   "Deck",
+   "Real estate"
+  ],
+  "blocks": [
+   {
+    "type": "book",
+    "label": "Flip through",
+    "items": [
+     {
+      "name": "Real estate deck",
+      "key": "realestate"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "brandhome",
+  "title": "Brand Home",
+  "cat": "print",
+  "also": [
+   "social"
+  ],
+  "year": "",
+  "role": "",
+  "cover": "brandhome-profile",
+  "summary": "Company profile book and matching launch posts for a property marketer.",
+  "tags": [
+   "Company profile",
+   "Editorial"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Profile",
+    "items": [
+     "brandhome-profile",
+     "brandhome-laverde",
+     "brandhome-social"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "isf",
+  "title": "ISF North Africa",
+  "cat": "print",
+  "also": [
+   "3d"
+  ],
+  "year": "2020",
+  "role": "Graphic Designer, Zain Exhibition",
+  "cover": "isf-floorplan",
+  "summary": "Visitor guide and floor plan for a sports and fitness exhibition.",
+  "tags": [
+   "Exhibition print"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Floor plan",
+    "items": [
+     "isf-floorplan"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "coldwell",
+  "title": "Coldwell Banker",
+  "cat": "social",
+  "also": [
+   "print"
+  ],
+  "year": "",
+  "role": "",
+  "cover": "coldwell-social",
+  "summary": "Social media and print for a real-estate brokerage.",
+  "tags": [
+   "Social",
+   "Print"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Work",
+    "items": [
+     "coldwell-social",
+     "coldwell-print"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sultan",
+  "title": "Sultan Palace Restaurant",
+  "cat": "social",
+  "year": "2025",
+  "role": "Part-time",
+  "cover": "sultan-2",
+  "summary": "Offer posts for a restaurant, made while I was training with AI tools.",
+  "tags": [
+   "Food",
+   "Offers"
+  ],
+  "ai": true,
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Posts",
+    "items": [
+     "sultan-2",
+     "sultan-1",
+     "sultan-3"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tavira",
+  "title": "Tavira Bay",
+  "cat": "social",
+  "year": "2024 – 2025",
+  "role": "Freelance",
+  "cover": "tavira-3",
+  "summary": "Launch posts for a Red Sea resort development.",
+  "tags": [
+   "Real estate"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Posts",
+    "items": [
+     "tavira-3",
+     "tavira-1",
+     "tavira-2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kovanoo",
+  "title": "Kovanoo",
+  "cat": "social",
+  "year": "2024 – 2025",
+  "role": "Part-time",
+  "cover": "kovanoo-2",
+  "summary": "Post system for a furniture maker, built around the client's own phone photos.",
+  "tags": [
+   "Furniture",
+   "Templates"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Posts",
+    "items": [
+     "kovanoo-2",
+     "kovanoo-1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "portafoto",
+  "title": "Portafoto",
+  "cat": "social",
+  "year": "2024",
+  "role": "Freelance",
+  "cover": "portafoto-1",
+  "summary": "Posts for a wall-art print shop.",
+  "tags": [
+   "Retail"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Posts",
+    "items": [
+     "portafoto-1",
+     "portafoto-2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "casper",
+  "title": "Casper Restaurant",
+  "cat": "social",
+  "also": [
+   "print"
+  ],
+  "year": "2023",
+  "role": "Freelance",
+  "cover": "casper-social",
+  "summary": "Social grid and printed menu for a fast-food restaurant.",
+  "tags": [
+   "Food",
+   "Menu"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Work",
+    "items": [
+     "casper-social",
+     "casper-menu"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kammer",
+  "title": "Die Deutsche Kammer",
+  "cat": "social",
+  "year": "2021",
+  "role": "",
+  "cover": "kammer-cover",
+  "summary": "Opening-offer campaign for a German language school.",
+  "tags": [
+   "Education",
+   "Campaign"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Posts",
+    "items": [
+     "kammer-posts-1",
+     "kammer-posts-2",
+     "kammer-cover"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tibacare",
+  "title": "Tiba Care",
+  "cat": "social",
+  "year": "",
+  "role": "",
+  "cover": "tibacare-posts",
+  "summary": "Facebook campaign for a women's skin-care brand.",
+  "tags": [
+   "Beauty"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Posts",
+    "items": [
+     "tibacare-posts"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ibtkar",
+  "title": "Ibtkar Developments",
+  "cat": "social",
+  "year": "",
+  "role": "",
+  "cover": "ibtkar-1",
+  "summary": "Black, white and red series on the client's journey from contract to handover.",
+  "tags": [
+   "Real estate",
+   "Series"
+  ],
+  "blocks": [
+   {
+    "type": "gallery",
+    "label": "Series",
+    "items": [
+     "ibtkar-1",
+     "ibtkar-2",
+     "ibtkar-3"
+    ]
+   }
+  ]
+ }
+];
