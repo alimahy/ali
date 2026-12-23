@@ -1,0 +1,29 @@
+/* ════════════════════════════════════════════════════════════
+   Cycle Centra — Typography tokens
+   Brand faces: Lufga (primary) + Gilroy (accent) — commercial,
+   not bundled. Poppins is the geometric stand-in; Tajawal
+   carries Arabic (the brand is Arabic-market native, full RTL).
+   Type scale from the case study: 60 / 28 / 18.
+   ════════════════════════════════════════════════════════════ */
+
+:root {
+  --font: 'Lufga', 'Gilroy', 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-accent: 'Gilroy', 'Lufga', 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: 'Tajawal', 'Poppins', sans-serif;
+
+  --fs-display: clamp(48px, 6.4vw, 76px); /* @kind font */
+  --fs-h1: clamp(38px, 4.6vw, 60px);   /* @kind font */
+  --fs-h2: 28px;                        /* Subheading 28px */
+  --fs-body: 18px;                      /* Body 18px       */
+  --fs-sm: 14px;
+  --fs-xs: 12px;
+
+  /* Weights — the brand sets headlines LIGHT (300), emphasis at 500.
+     Bold (600+) is reserved for tiny labels on yellow chips. */
+  --fw-light: 300;   /* @kind font */
+  --fw-regular: 400; /* @kind font */
+  --fw-medium: 500;  /* @kind font */
+
+  --lh-tight: 1.08; /* @kind font */
+  --lh-body: 1.55;  /* @kind font */
+}

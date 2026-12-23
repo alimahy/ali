@@ -1,0 +1,87 @@
+/* ════════════════════════════════════════════════════════════
+   Cycle Centra — Color tokens
+   Source: centraflow-ui-kit/assets/centraflow.css (CentraFlow v3)
+   Dark-first. Light theme overrides under [data-theme="light"].
+   ════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ─ Brand primitives ─ */
+  --black-0: #0B0B0B;            /* page background          */
+  --black-1: #131313;            /* brand black (19 19 19)   */
+  --surface-1: #1A1A1A;          /* card                     */
+  --surface-2: #212121;          /* raised card / field      */
+  --surface-3: #2B2B2B;          /* chip / segment unlit     */
+  --white: #FFFFFF;              /* brand white              */
+  --purple: #723CEB;             /* brand purple (114 60 235)*/
+  --violet: #4C11CE;             /* deep gradient stop       */
+  --orange: #FF902F;             /* warm gradient stop       */
+  --magenta: #C75C9F;            /* derived mid-stop         */
+  --yellow: #FFEF63;             /* highlight (255 239 99)   */
+
+  /* ─ Semantic status ─ */
+  --lime: #BFF143;               /* success / online         */
+  --red:  #FF5C66;               /* danger / validation      */
+  --blue: #4D9FFF;               /* info                     */
+
+  /* ─ Text ─ */
+  --txt-1: #FFFFFF;
+  --txt-2: rgba(255,255,255,.62);
+  --txt-3: rgba(255,255,255,.38);
+
+  /* ─ Strokes ─ */
+  --stroke-1: rgba(255,255,255,.08);
+  --stroke-2: rgba(255,255,255,.16);
+
+  /* ─ Inverted chip (active pills) ─ */
+  --inv-bg: #FFFFFF;
+  --inv-txt: #131313;
+
+  /* ─ Theme-aware texture helpers ─ */
+  --glass: rgba(255,255,255,.06);
+  --tick-unlit: rgba(255,255,255,.10);
+  --dot: rgba(255,255,255,.13);
+  --guide: rgba(255,255,255,.22);
+
+  /* ─ Gradients (the brand ramp: orange → magenta → purple → violet) ─ */
+  --grad-brand: linear-gradient(120deg, #FF902F 0%, #C75C9F 45%, #723CEB 78%, #4C11CE 100%); /* @kind color */
+  --grad-stat:  linear-gradient(190deg, #7B3BEA 0%, #A452BE 38%, #D96E62 68%, #FF902F 100%); /* @kind color */
+  --grad-icon:  linear-gradient(135deg, #FF902F 0%, #C75C9F 52%, #723CEB 100%); /* @kind color */
+  --grad-row:   linear-gradient(100deg, #FF902F 0%, #E0707A 38%, #9D4BD8 74%, #723CEB 100%); /* @kind color */
+  --grad-mesh:
+      radial-gradient(55% 55% at 18% 38%, rgba(255,144,47,.92), transparent 62%),
+      radial-gradient(48% 48% at 80% 82%, rgba(76,17,206,.95), transparent 62%),
+      radial-gradient(60% 60% at 80% 16%, rgba(199,92,159,.85), transparent 60%),
+      linear-gradient(135deg, #C77BD6 0%, #8A4BD8 58%, #5B22C9 100%); /* @kind color */
+
+  /* ─ Semantic aliases ─ */
+  --surface-page: var(--black-0);
+  --surface-card: var(--surface-1);
+  --surface-raised: var(--surface-2);
+  --surface-chip: var(--surface-3);
+  --text-body: var(--txt-1);
+  --text-muted: var(--txt-2);
+  --text-faint: var(--txt-3);
+  --accent: var(--purple);
+  --focus-ring: rgba(114,60,235,.18);
+}
+
+/* ─ Light theme ─ */
+[data-theme="light"] {
+  --black-0: #F4F2EE;
+  --black-1: #FFFFFF;
+  --surface-1: #FFFFFF;
+  --surface-2: #EFECE7;
+  --surface-3: #E4E1DB;
+  --txt-1: #161616;
+  --txt-2: rgba(22,22,22,.66);
+  --txt-3: rgba(22,22,22,.42);
+  --stroke-1: rgba(22,22,22,.09);
+  --stroke-2: rgba(22,22,22,.18);
+  --glass: rgba(22,22,22,.05);
+  --inv-bg: #161616;
+  --inv-txt: #FFFFFF;
+  --tick-unlit: rgba(22,22,22,.12);
+  --dot: rgba(22,22,22,.14);
+  --guide: rgba(22,22,22,.25);
+  --shadow-card: 0 24px 60px rgba(50,35,90,.14);
+}

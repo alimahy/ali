@@ -1,0 +1,44 @@
+/* ════════════════════════════════════════════════════════════
+   Cycle Centra — Spacing, radius & elevation tokens
+   Base-4 spacing grid; generous rounded radii up to 28px + pill.
+   ════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ─ Radius ─ */
+  --r-xs: 10px;
+  --r-sm: 14px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-pill: 999px;
+
+  /* ─ Spacing — base-4 grid ─ */
+  --sp: 4px;
+  --sp-1: calc(var(--sp) * 1);   /*  4px */
+  --sp-2: calc(var(--sp) * 2);   /*  8px */
+  --sp-3: calc(var(--sp) * 3);   /* 12px */
+  --sp-4: calc(var(--sp) * 4);   /* 16px */
+  --sp-5: calc(var(--sp) * 6);   /* 24px */
+  --sp-6: calc(var(--sp) * 8);   /* 32px */
+  --sp-7: calc(var(--sp) * 12);  /* 48px */
+  --sp-8: calc(var(--sp) * 16);  /* 64px */
+  --sp-9: calc(var(--sp) * 24);  /* 96px */
+
+  /* ─ Elevation ─ */
+  --shadow-card: 0 24px 60px rgba(0,0,0,.45);
+
+  /* ─ Motion ─ */
+  --ease-brand: cubic-bezier(.2,.7,.2,1); /* @kind other */
+  --ease-pop: cubic-bezier(.2,.8,.25,1);  /* @kind other */
+  --e-out: cubic-bezier(.2,.7,.2,1);      /* @kind other */
+  --e-in-out: cubic-bezier(.45,.05,.55,.95); /* @kind other */
+  --e-emphasis: cubic-bezier(.2,.9,.25,1.2); /* @kind other */
+  --d-instant: 90ms;  /* @kind other */
+  --d-fast: 180ms;    /* @kind other */
+  --d-base: 300ms;    /* @kind other */
+  --d-slow: 600ms;    /* @kind other */
+
+  /* ─ Workspace density ─ */
+  --dash-sidebar: 248px;
+  --dash-topbar: 64px;
+  --row-h: 44px;
+}
