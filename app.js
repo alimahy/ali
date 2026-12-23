@@ -37,7 +37,7 @@ function blocksOf(p){LAYOUT.projects=LAYOUT.projects||{};var o=LAYOUT.projects[p
 function rerender(){var y=scrollY;route(true);scrollTo(0,y)}
 
 /* ---------- home ---------- */
-var SECTIONS={explore:["Explore",explore],about:["About / CV",about]};
+var SECTIONS={featured:["Selected work",featured],explore:["Explore",explore],about:["About / CV",about]};
 /* the home page offers two doors; each opens its own full page (#/work, #/timeline) */
 var PAGES={work:["Portfolio",work],timeline:["Timeline",timeline]}, from="work";
 function explore(sec){
@@ -51,6 +51,20 @@ function explore(sec){
   });
   sec.appendChild(pick);
 }
+/* the home page shows a handful of projects with their pictures, so the work is seen without a click */
+function featured(sec){
+  var list=(ME.featured||[]).map(function(id){return shown().filter(function(p){return p.id===id})[0]}).filter(Boolean);
+  if(!list.length){sec.hidden=true;return}
+  sec.appendChild(el("div","sect",'<h2>Selected work</h2><p>Product, platforms I designed and built, and brand. Each one opens with what the job was and what I did.</p>'));
+  var grid=el("div","grid feat");
+  list.forEach(function(p,i){
+    var a=el("a","card size-"+(i===0?"l":i<3?"m":"s")); a.href="#/"+p.id; a.innerHTML=cardHTML(p,i<3);
+    grid.appendChild(a);
+  });
+  sec.appendChild(grid);
+  var more=el("p","featmore",'<a class="btn primary" href="#/work">'+ico("work")+'All '+shown().length+' projects</a><a class="btn" href="#/timeline">Career timeline →</a>');
+  sec.appendChild(more);
+}
 function page(k){
   from=k; var o=k==="work"?"timeline":"work";
   var home='<a class="back" href="#/">'+(k==="work"?"Home →":"← Home")+'</a>', sw='<a class="back mono" href="#/'+o+'">Switch to '+PAGES[o][0]+'</a>';
@@ -59,6 +73,7 @@ function page(k){
 }
 function home(){
   app.appendChild(hero());
+  app.appendChild(el("div","orgs",'<span class="mono">Roles at</span><ul>'+(ME.orgs||[]).map(function(o){return "<li>"+esc(o)+"</li>"}).join("")+'</ul>'));
   var order=(LAYOUT.sections||[]).filter(function(k){return SECTIONS[k]});
   Object.keys(SECTIONS).forEach(function(k){if(order.indexOf(k)<0)order.push(k)});
   order.forEach(function(k,i){
@@ -83,8 +98,10 @@ function hero(){
     '<div class="hero-text">'+
       '<p class="mono kicker"><i></i>'+esc(ME.name)+' · Cairo</p>'+
       '<h1>I design it,<br>then I <em>build</em> it.</h1>'+
-      '<p class="lead">'+esc(ME.title)+'. '+esc(ME.fields)+', plus 3D, motion and print. '+(new Date().getFullYear()-2018)+' years of design on top of a Computer Science degree.</p>'+
-      '<div class="cta"><a class="btn primary" href="#/work">'+ico("work")+'See the work</a><a class="btn" href="'+esc(ME.cv)+'" download>'+ico("cv")+'Download CV</a></div>'+
+      '<p class="role">'+esc(ME.title)+'</p>'+
+      '<p class="lead">'+esc(ME.fields)+', plus web, 3D, motion and print. Designing since 2018, writing code since 2014. '+esc(ME.now)+'</p>'+
+      '<div class="cta"><a class="btn primary" href="#/work">'+ico("work")+'See the work</a><a class="btn" href="'+esc(ME.cv)+'" download>'+ico("cv")+'Download CV</a><a class="btn" href="#contact" data-go="contact">'+ico("mail")+'Get in touch</a></div>'+
+      '<p class="mono avail"><i></i>'+esc(ME.open)+'<span>'+esc(ME.where)+'</span></p>'+
     '</div>'+
     '<ul class="mono hero-meta" aria-hidden="true"><li>BRAND</li><li>PRODUCT · UX/UI</li><li>WEB · CODE</li><li>3D</li><li>MOTION</li><li>PRINT</li></ul>');
   function go(){sliding.then(function(){if(s.isConnected&&window.initHero)cleanups.push(window.initHero(s))})} /* start the 3D only once the page slide is over */
@@ -104,16 +121,17 @@ function filterBar(change){
   });
   return bar;
 }
-function cardHTML(p){
-  var src=p.cover?img(p.cover):p.poster?"media/video/"+p.poster+".jpg":"";
-  return '<div class="shot">'+(src?'<img alt="" draggable="false" src="'+esc(src)+'">':'<div class="noimg">'+esc(p.title)+'</div>')+
+function cardHTML(p,big){
+  /* cards load a small copy of the cover (media/thumb, made by _tools/make-thumbs.py); the full picture is the fallback */
+  var full=p.cover?img(p.cover):p.poster?"media/video/"+p.poster+".jpg":"", src=p.cover&&!big&&!/[\/]/.test(p.cover)?"media/thumb/"+p.cover+".jpg":full;
+  return '<div class="shot">'+(src?'<img loading="lazy" alt="'+esc(p.title+", "+(CAT[p.cat]||"project").toLowerCase())+'" draggable="false" src="'+esc(src)+'"'+(src!==full?' onerror="this.onerror=null;this.src=\''+esc(full)+'\'"':'')+'>':'<div class="noimg">'+esc(p.title)+'</div>')+
     '<span class="mono det">'+esc(CAT[p.cat]||"")+(p.year?" · "+esc(p.year):"")+'</span><i class="br"></i></div>'+
     '<div class="meta"><h3>'+esc(p.title)+'</h3><p>'+esc(CAT[p.cat]||"")+(p.year?" · "+esc(p.year):"")+'</p><p class="sum">'+esc(p.summary||"")+'</p></div>';
 }
 function work(sec){
-  var view=LAYOUT.view||"infinite";
+  var view=LAYOUT.view||"grid"; /* a plain grid that scrolls; the endless drag board is still a choice in Edit mode */
   if(view==="infinite"&&!EDIT&&shown().length){infinite(sec);return}
-  sec.appendChild(el("div","sect",'<h2>Selected work</h2><p>'+shown().length+' projects, 2020 to now. Brand, product, web, print, 3D and campaigns.</p>'));
+  sec.appendChild(el("div","sect",'<h2>All work</h2><p>'+shown().length+' projects, 2020 to now. Product, websites and apps, brand, packaging, 3D, print and campaigns.</p>'));
   if(view==="infinite")sec.appendChild(el("p","mono infnote","Visitors see these as an endless grid they can drag in any direction. Arrange the order here."));
   var bar=filterBar(fill), grid=el("div","grid view-"+(view==="infinite"?"grid":view));
   function fill(){
@@ -121,7 +139,7 @@ function work(sec){
     shown().filter(function(p){return inCat(p,filter)}).forEach(function(p){
       var size=p.size||(p.cat==="case"?"l":"s");
       var a=el("a","card size-"+size+(p.hidden?" off":"")); a.href="#/"+p.id; a.dataset.id=p.id;
-      a.innerHTML=cardHTML(p);
+      a.innerHTML=cardHTML(p,size==="l");
       if(EDIT)cardTools(a,p,fill);
       grid.appendChild(a);
     });
@@ -253,6 +271,7 @@ function about(sec){
     ["r",.75,.925,"Languages","",ME.languages]
   ];
   sec.appendChild(el("div","sect",'<h2>About</h2>'));
+  sec.appendChild(el("p","profile",esc(ME.profile)));
   var st=el("div","anno");
   var fig=el("div","fig",'<img alt="'+esc(ME.name)+', standing" src="'+esc(ME.photo)+'">'+
     '<div class="cvbox face" style="left:42.5%;top:3.2%;width:27%;height:11.6%"><i></i><i></i><i></i><i></i><span>FACE 01</span></div>'+
@@ -345,7 +364,7 @@ function squares(){
 function contact(){
   var s=el("section","contact"); s.id="contact";
   s.innerHTML='<div class="cpin"><span class="mono idx">[CONTACT]</span><h2>Open to full-time roles<br>and freelance projects.</h2>'+
-    '<div class="cgrid">'+squares()+'</div><p class="mono loc">'+esc(ME.place)+'</p>'+
+    '<div class="cgrid">'+squares()+'</div><p class="mono loc">'+esc(ME.place)+' · '+esc(ME.where)+'</p>'+
     '<p class="cfoot"><span>© '+esc(ME.name)+' · Cairo</span><span class="mono">Designed and built by me</span></p></div>';
   /* the section is pinned while the page scrolls on: that scroll slides the row of squares sideways,
      and the page ends when the last square sits in the middle */
@@ -705,7 +724,7 @@ function editBar(){
   if(!EDIT)return;
   var b=el("div","edbar",'<span class="mono">EDIT MODE</span><span class="hint">Drag cards to reorder. Open a project to edit its content.</span>');
   var v=el("select","");[["infinite","Display: infinite grid"],["grid","Display: grid"],["big","Display: large"],["list","Display: list"],["mosaic","Display: mosaic"]].forEach(function(o){var op=el("option","",o[1]);op.value=o[0];v.appendChild(op)});
-  v.value=LAYOUT.view||"infinite"; v.onchange=function(){LAYOUT.view=v.value;touch();rerender()}; v.setAttribute("aria-label","How the work grid is displayed");
+  v.value=LAYOUT.view||"grid"; v.onchange=function(){LAYOUT.view=v.value;touch();rerender()}; v.setAttribute("aria-label","How the work grid is displayed");
   b.appendChild(v);
   b.appendChild(btn("Add project",newProject));
   var s=btn(dirty?"Save changes":"Saved",save,"save"+(dirty?" primary":""));b.appendChild(s);
@@ -923,7 +942,7 @@ function route(keep){
     app.innerHTML="";
     document.body.classList.toggle("home",!p&&!pg); document.body.classList.remove("inf");
     if(p)project(p);else if(pg)page(pg);else home();
-    document.title=(p?p.title+" · ":pg?PAGES[pg][0]+" · ":"")+ME.name+(p||pg?"":" · Portfolio and CV");
+    document.title=(p?p.title+" · ":pg?PAGES[pg][0]+" · ":"")+ME.name+(p||pg?"":" · "+ME.title);
     lastKey=key;
     if(keep!==true){
       var t=null;

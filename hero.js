@@ -102,7 +102,7 @@ void main(){ float d=length(gl_PointCoord-.5);
   gl_FragColor=vec4(mix(vec3(1.0),vec3(.93,.2,.22),vRed),a); }`;
 
 export function initHero(host) {
-  return run({ host, stage: host.querySelector(".hero-stage"), cvx: host.querySelector(".cvx"), src: "hero/portrait.png", depth: 1, fade: 1, gain: 1, cv: true, loose: 1, scan: true,
+  return run({ host, stage: host.querySelector(".hero-stage"), cvx: host.querySelector(".cvx"), src: "hero/portrait.webp", depth: 1, fade: 1, gain: 1, cv: true, loose: 1, scan: true,
     fit(W, H) { const narrow = W < 860, s = narrow ? Math.min(W * 1.15, H * .72) : Math.min(H * 1.08, W * .66);
       return { w: s, h: s, x: narrow ? (W - s) / 2 : W * .69 - s / 2, y: narrow ? H * .05 : H - s }; } });
 }
@@ -117,7 +117,7 @@ function run(o) {
   let R, raf = 0, seen = true, dead = false, cleanup = [];
   const on = (t, e, f, o) => { t.addEventListener(e, f, o); cleanup.push(() => t.removeEventListener(e, f, o)); };
 
-  function fallback() { if (o.cv) stage.innerHTML = '<img class="hero-still" alt="" src="hero/portrait.png">'; else stage.classList.remove("on"); }
+  function fallback() { if (o.cv) stage.innerHTML = '<img class="hero-still" alt="" src="hero/portrait.webp">'; else stage.classList.remove("on"); }
 
   const img = new Image();
   img.onload = () => { if (!dead) { try { start(); } catch (e) { console.warn("hero", e); fallback(); } } };

@@ -37,7 +37,8 @@ window.ERAS = [
    sub:"Two investment platforms for the Saudi market, one design system, and the busiest stretch of side work so far.",
    nodes:[
     { kind:"job", years:"2024 – 2025", role:"Senior Product Designer", org:"Takamol Advanced",
-      more:["Led UI/UX design and art direction for RealForsa.sa and RealInvestmentSA.com, two real-estate investment platforms serving the Saudi market.",
+      more:["Led UI/UX design and art direction for RealForsa.sa and RealInvestmentSA.com, two real-estate investment platforms serving the Saudi market, with product screens in Arabic and English.",
+            "Adapted layouts and components for right-to-left reading, including Arabic typography.",
             "Ran user research and produced personas, wireframes, and interactive prototypes to validate flows before development.",
             "Built and maintained the design system (components, tokens, and accessibility standards) used across both products.",
             "Partnered with product managers and engineers in Agile sprints, improving user flows and interaction quality across both platforms."],
@@ -54,12 +55,13 @@ window.ERAS = [
     { kind:"job", years:"2025 – 2026", role:"Art Director", org:"Damora & iBuild",
       more:["Owned master brand guidelines for both Damora and iBuild under a shared group, ensuring visual consistency across all touchpoints.",
             "Led creative direction on campaign visuals with the marketing team, from concept to final asset.",
-            "Directed and produced photo and video shoots: briefing crews, art-directing on set, and overseeing post-production."] },
-    { kind:"job", years:"2026 – now", role:"Technical Director", org:"Cycle Middle East",
+            "Directed and produced 8+ photo and video shoots: briefing crews, art-directing on set, and overseeing post-production."] },
+    { kind:"job", years:"2026 – now", role:"Senior Product Designer & Technical Director", org:"Cycle Middle East",
       more:["Designed and built healthyorganicshow.com for the Healthy & Organic Show 2027, an international food exhibition in Cairo: a bilingual (Arabic and English) site with stand booking, floor plan, and visitor and VIP registration.",
-            "Built the show's back-office system: exhibitor lead pipeline, contract generation and tracking, stand and VIP payment tracking, QR badge scanning, newsletters, automated emails, and live traffic reporting.",
-            "Designed and built cycle-me.com end to end: bilingual corporate website, role-based client portals, admin CMS, and CRM integration, from concept through deployment.",
-            "Own all brand and graphic-design output across marketing channels, presentations, and sales collateral."],
+            "Built the show's back-office system, in use by the sales team since October 2026: 600+ leads, 15 contracts issued, a 168-stand floor plan, payment tracking, QR badge scanning, and 650 automated emails.",
+            "Designed and built cycle-me.com from concept through deployment: bilingual corporate website, role-based client portals, admin CMS, and CRM integration.",
+            "Built Cycle's internal sales portal: 5,700+ companies across 120+ exhibitions, a sales CRM, and 20 users.",
+            "Own all brand and graphic-design output across marketing channels and sales collateral, and built the presentation and pitch system the sales team runs on."],
       stack:"Node.js · Express · MariaDB · PHP · MySQL",
       side:[["Nexora","freelance · 2026"],["X File Pharma","freelance · 2026"]] },
     { kind:"own", years:"alongside", role:"Outside work", org:"Own products and builds",
@@ -72,17 +74,24 @@ window.ERAS = [
 
 window.ME = {
   name:"Ali Mahmoud Youssef",
-  title:"Senior Designer & Developer",
-  fields:"Brand, Web & Product",
+  title:"Senior Product Designer & Art Director",
+  fields:"UX/UI, brand, Arabic & RTL",
+  /* first screen: where I work now and before, and what I am open to */
+  now:"Now at Cycle Middle East. Before: Takamol Advanced, Damora & iBuild.",
+  orgs:["Cycle Middle East","Takamol Advanced","Damora & iBuild","Zawaya","Centro Real Estate","Zain Exhibitions"],
+  open:"Open to full-time roles and freelance projects",
+  where:"Remote, or hybrid in Cairo · Cairo time, GMT+2",
+  /* projects shown on the home page, in this order (ids from projects.js; ones not published are skipped) */
+  featured:["hos","realforsa","realin","cycle","damora","nexora"],
   place:"New Maadi, Cairo, Egypt",
   email:"ali.mahmoud.y@outlook.com",
   phone:"+20 111 8723 111",
   cv:"cv/Ali-Mahmoud-Youssef_CV.pdf",
-  photo:"hero/standing-crop.png",   /* About picture: hero/standing.png (your cut-out) cropped to the figure */
+  photo:"hero/standing-crop.webp",   /* About picture: hero/standing.png (your cut-out) cropped to the figure */
   links:[["Behance","https://behance.net/alimahmoudy"],["LinkedIn","https://linkedin.com/in/alimahy"],["Vimeo","https://vimeo.com/alimahy"],["GitHub","https://github.com/alimahy"]],
-  profile:"Senior designer with 8+ years across brand, UX/UI and web, and a Computer Science degree behind it, who also builds what he designs. At Cycle Middle East I designed and built two live bilingual platforms, cycle-me.com and healthyorganicshow.com, including the back-office system that runs an international exhibition's sales. Before that I led UI/UX and the design system for two Saudi real-estate investment platforms at Takamol Advanced, and owned brand guidelines and directed shoots as Art Director at Damora & iBuild. Outside work I design and ship my own web, desktop and Android products.",
+  profile:"Senior product and brand designer, designing since 2018 and writing code since 2014, with a Computer Science degree behind it. I also build what I design. At Cycle Middle East I designed and built two live bilingual platforms and the back-office system for an international exhibition's sales, with 600+ leads and 15 contracts through it so far. Before that I owned brand guidelines and directed shoots as Art Director at Damora & iBuild, and led UI/UX and the design system for two Saudi real-estate platforms at Takamol Advanced. Arabic is native, so right-to-left is design work, not a flip.",
   strengths:[
-    ["UX & UI","User research, personas, journeys, usability testing, wireframing, prototyping, accessible design (WCAG)"],
+    ["UX, UI & Arabic / RTL","User research, prototyping, usability testing, product screens in Arabic and English, right-to-left adaptation, Arabic typography"],
     ["Design systems","Component libraries, design tokens, documentation, multi-product consistency"],
     ["Web & app development","JavaScript, Node.js, Next.js, PHP, SQL. Shipped production websites, an exhibition sales platform, and desktop and Android apps"],
     ["Brand & visual","Brand identity systems, brand guidelines, art direction, presentations, motion graphics"],

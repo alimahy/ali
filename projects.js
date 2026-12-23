@@ -1,5 +1,146 @@
-window.CATS=[["product", "Product and UI/UX"], ["code", "Websites and apps"], ["brand", "Branding"], ["pack", "Packaging"], ["3d", "3D and exhibitions"], ["print", "Print and editorial"], ["social", "Campaigns and social"]];
+window.CATS=[["case", "Case study"], ["product", "Product and UI/UX"], ["code", "Websites and apps"], ["brand", "Branding"], ["pack", "Packaging"], ["3d", "3D and exhibitions"], ["print", "Print and editorial"], ["social", "Campaigns and social"]];
 window.PROJECTS=[
+ {
+  "id": "hos",
+  "title": "Healthy & Organic Show 2027",
+  "cat": "case",
+  "also": [
+   "code",
+   "3d",
+   "print",
+   "brand",
+   "social"
+  ],
+  "year": "2026 – now",
+  "role": "Senior Product Designer & Technical Director, Cycle Middle East",
+  "client": "Zain Exhibitions",
+  "ai": true,
+  "cover": "hos-hero-site",
+  "summary": "A trade show's bilingual platform, designed and built by one person working with AI: brand, website with stand booking, back office, floor plan, 3D hall, podcast studio, brochure and campaign. The show is on 25–27 May 2027, Hall 3, Egypt International Exhibition Center.",
+  "tags": [
+   "Brand",
+   "Web",
+   "Back office",
+   "3D",
+   "Print",
+   "Campaign",
+   "Arabic + English"
+  ],
+  "blocks": [
+   {
+    "type": "case",
+    "label": "Case study",
+    "facts": "600+ | leads through the back office so far\n15 | contracts issued\n168 | stands in 7 zones, on one floor plan\n650 | automated emails sent\n2 | languages, Arabic and English",
+    "text": "## The brief\nThe show had run as The Organic Show, with a brochure and a simple site. For 2027 it needed a new name, a hall split into seven product zones, and a way to sell stands and register visitors without everything going through phone calls and spreadsheets.\n## My role\nProduct design, code, data, brand and print, as one person working with AI.\n## What I built\n- The public site in English and Arabic: stand booking on a live floor plan, and visitor and VIP registration.\n- The back office the sales team works in: lead pipeline, contract generation and tracking, stand and VIP payment tracking, QR badge scanning and automated emails.\n- The platform's own measuring: traffic counted without cookies, heatmaps and error tracking, so each release answers what the data said.\n- The brand, the brochures in both languages, the 3D hall, the podcast studio set and the films.\n## The decision that shaped it\nStands are sold in a conversation, not by email. So every email the platform sends has one aim: get the lead onto WhatsApp, or get their phone number.\n## Result so far\nThe platform went live on 19 October 2026 and the sales team has worked in it since. The show itself is in May 2027; attendance and on-site results come after it."
+   },
+   {
+    "type": "gallery",
+    "label": "Website and platform",
+    "items": [
+     "hos-hero-site",
+     "hos-phones-en-ar",
+     "hos-admin-traffic",
+     "hos-plan-revisions"
+    ]
+   },
+   {
+    "type": "model",
+    "label": "Expo hall in 3D",
+    "items": [
+     {
+      "name": "Hall 3",
+      "src": "3d/expo-hall.glb",
+      "poster": "poster-hall-aerial",
+      "mb": 5,
+      "preset": "hall",
+      "caption": "The hall floor with its stands and zones. Drag to turn it, scroll or pinch to zoom."
+     }
+    ]
+   },
+   {
+    "type": "model",
+    "label": "Podcast studio",
+    "items": [
+     {
+      "name": "Studio set",
+      "src": "3d/podcast-studio.glb",
+      "poster": "poster-studio",
+      "mb": 5,
+      "preset": "studio",
+      "caption": "The podcast set built to the measured space, with a three-camera layout. Food-card artwork in this model is placeholder."
+     }
+    ]
+   },
+   {
+    "type": "gallery",
+    "label": "Studio, render and room",
+    "items": [
+     "hos-podcast-render",
+     "hos-podcast-room"
+    ]
+   },
+   {
+    "type": "video",
+    "label": "Films",
+    "items": [
+     {
+      "name": "Show film",
+      "src": "hos-film",
+      "note": "AI-assisted."
+     },
+     {
+      "name": "How to book a stand",
+      "src": "hos-book-en",
+      "note": "Motion guide, English."
+     },
+     {
+      "name": "Book a stand (Arabic, vertical)",
+      "src": "hos-book-ar",
+      "note": "Motion guide, Arabic."
+     },
+     {
+      "name": "Zones and sectors",
+      "src": "hos-zones-en",
+      "note": "Motion graphic, English."
+     },
+     {
+      "name": "Show floor",
+      "src": "hos-ai-showfloor",
+      "note": "AI-generated film."
+     },
+     {
+      "name": "Chef",
+      "src": "hos-ai-chef",
+      "note": "AI-generated film."
+     }
+    ]
+   },
+   {
+    "type": "book",
+    "label": "Print",
+    "items": [
+     {
+      "name": "Brochure, English",
+      "key": "hos-en"
+     },
+     {
+      "name": "Brochure, Arabic",
+      "key": "hos-ar",
+      "rtl": true
+     }
+    ]
+   },
+   {
+    "type": "gallery",
+    "label": "Campaign",
+    "items": [
+     "hos-campaign",
+     "hos-stills",
+     "hos-before-after"
+    ]
+   }
+  ]
+ },
  {
   "id": "realforsa",
   "title": "RealForsa",
@@ -15,6 +156,12 @@ window.PROJECTS=[
    "User research"
   ],
   "blocks": [
+   {
+    "type": "case",
+    "label": "Case study",
+    "facts": "2 | platforms on one design system\n2 | languages, Arabic and English",
+    "text": "## What it is\nA real-estate investment platform for the Saudi market: landing, listings and property pages, in Arabic.\n## My role\nSenior Product Designer at Takamol Advanced, 2024 to 2025. I led UI/UX design and art direction.\n## What I did\n- Ran user research and produced personas, wireframes and interactive prototypes to validate flows before development.\n- Designed the product screens in Arabic and English, and adapted layouts and components for right-to-left reading, including Arabic typography.\n- Built and maintained the design system (components, tokens and accessibility standards) that RealForsa shares with Real Investment.\n- Worked with product managers and engineers in Agile sprints to refine the user flows."
+   },
    {
     "type": "gallery",
     "label": "Screens",
@@ -40,11 +187,51 @@ window.PROJECTS=[
   ],
   "blocks": [
    {
+    "type": "case",
+    "label": "Case study",
+    "facts": "2 | platforms on one design system\n360° | property tours",
+    "text": "## What it is\nA property marketing platform for the Saudi market with 360° tours, plus the pitch slides that explain it.\n## My role\nSenior Product Designer at Takamol Advanced, 2024 to 2025. I led UI/UX design and art direction.\n## What I did\n- Designed the product screens in Arabic and English, right-to-left, on the design system shared with RealForsa.\n- Produced wireframes and interactive prototypes to validate flows before development.\n- Designed the pitch deck that presents the platform."
+   },
+   {
     "type": "gallery",
     "label": "Screens",
     "items": [
      "realin-home",
      "realin-deck"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cycle",
+  "title": "Cycle Middle East: website and staff portal",
+  "cat": "code",
+  "also": [
+   "product"
+  ],
+  "year": "2026",
+  "role": "Senior Product Designer & Technical Director, Cycle Middle East",
+  "cover": "cycle-tiles",
+  "summary": "cycle-me.com, a bilingual company website with role-based client portals, admin CMS and CRM integration, and one login for the agency's internal tools.",
+  "tags": [
+   "Design + code",
+   "PHP",
+   "MySQL",
+   "Internal tool"
+  ],
+  "blocks": [
+   {
+    "type": "case",
+    "label": "Case study",
+    "facts": "5,700+ | companies in the sales portal\n120+ | exhibitions\n~20 | users\n2 | languages, Arabic and English",
+    "text": "## What it is\nTwo things for one agency: cycle-me.com, its public website, and the internal sales portal its team works in.\n## My role\nDesign and code, from concept through deployment.\n## What I built\n- cycle-me.com: a bilingual corporate website with role-based client portals, an admin CMS and CRM integration (PHP, MySQL).\n- The internal sales portal: a sales CRM over the agency's exhibitions and companies, with one login for its internal tools (Node.js, MariaDB)."
+   },
+   {
+    "type": "gallery",
+    "label": "Screens",
+    "items": [
+     "cycle-login",
+     "cycle-tiles"
     ]
    }
   ]
@@ -220,6 +407,12 @@ window.PROJECTS=[
    "Art direction"
   ],
   "blocks": [
+   {
+    "type": "case",
+    "label": "Case study",
+    "facts": "2 | brands under one set of guidelines\n8+ | photo and video shoots directed",
+    "text": "## My role\nArt Director for Damora, a property developer, and iBuild, its building arm, 2025 to 2026.\n## What I did\n- Owned the master brand guidelines for both brands, so everything the group put out looked like one family.\n- Led creative direction on campaign visuals with the marketing team, from concept to final asset.\n- Directed and produced the photo and video shoots: briefing crews, art-directing on set and overseeing post-production."
+   },
    {
     "type": "gallery",
     "label": "Brand",
