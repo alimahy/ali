@@ -386,7 +386,7 @@ function contact(){
 }
 
 /* ---------- project ---------- */
-var RENDER={gallery:gallery,shoot:gallery,video:video,model:model,book:book,screens:screens,"case":caseBlock};
+var RENDER={gallery:gallery,shoot:gallery,video:video,model:model,book:book,screens:screens,"case":caseBlock,brand:brand};
 function project(p){
   var back=el("a","back",from==="timeline"?"← Timeline":"← All work"); back.href="#/"+from; app.appendChild(back);
   var facts=[["Category",CAT[p.cat]],["Year",p.year],["Role",p.role],["Client",p.client],["AI",p.ai?"AI-assisted":""]]
@@ -462,6 +462,57 @@ function caseBlock(b){
   });
   if(open)html+="</div></div>";
   d.innerHTML=html||'<p class="mutedp">Empty case study.</p>';
+  return d;
+}
+
+/* ---------- brand system: the identity laid out like a guidelines page ----------
+   logos: [{name,src,white?,mono?,r?}]  mono = one-colour SVG, tinted on the page (r = width / height); white = version for dark grounds
+   colours: [{name,hex,dark?,ink?,note?}]  ink = colour a one-colour logo takes on this ground
+   type: [[typeface, where it is used]]   pages: [[picture, caption]] taken from the brand book */
+function brand(b){
+  var d=el("div","bk"), logos=b.logos||[], cols=b.colours||[], li=0, ci=0;
+  function mark(l,c){
+    if(l.mono)return '<span class="bk-logo mono" role="img" aria-label="'+esc(l.name)+'" style="aspect-ratio:'+(l.r||1)+';color:'+esc(c.ink||(c.dark?"#fff":"#000"))+';-webkit-mask-image:url(\''+esc(l.src)+'\');mask-image:url(\''+esc(l.src)+'\')"></span>';
+    return '<img class="bk-logo" alt="'+esc(l.name)+'" src="'+esc(c.dark&&l.white?l.white:l.src)+'">';
+  }
+  function head(t,s){return '<header class="bk-h"><h3>'+esc(t)+'</h3>'+(s?'<p>'+esc(s)+'</p>':'')+'</header>'}
+  if(b.note)d.appendChild(el("p","bk-note",esc(b.note)));
+  if(logos.length&&cols.length){
+    var s=el("section","bk-sec",head("Logo","Pick a version and a ground.")+'<div class="bk-play"><div class="bk-stage"></div><div class="bk-ctl"><span class="mono">Version</span><div class="bk-tabs"></div><span class="mono">Ground</span><div class="bk-sws"></div></div></div>');
+    var stage=s.querySelector(".bk-stage"), tabs=s.querySelector(".bk-tabs"), sws=s.querySelector(".bk-sws");
+    function draw(){
+      var c=cols[ci]; stage.style.background=c.hex; stage.innerHTML=mark(logos[li],c)+'<span class="mono bk-cap" style="color:'+(c.dark?"#fff":"#000")+'">'+esc(logos[li].name)+' on '+esc(c.name.toLowerCase())+'</span>';
+      [].forEach.call(tabs.children,function(x,k){x.setAttribute("aria-pressed",k===li)});
+      [].forEach.call(sws.children,function(x,k){x.setAttribute("aria-pressed",k===ci)});
+    }
+    logos.forEach(function(l,k){var x=btn(l.name,function(){li=k;draw()});tabs.appendChild(x)});
+    cols.forEach(function(c,k){var x=el("button","bk-sw");x.type="button";x.style.background=c.hex;x.title=c.name;x.setAttribute("aria-label","Ground: "+c.name);x.onclick=function(){ci=k;draw()};sws.appendChild(x)});
+    draw(); d.appendChild(s);
+    d.appendChild(el("section","bk-sec",head("Logo on colour","The same mark on each brand colour.")+'<div class="bk-tiles">'+cols.map(function(c){
+      return '<figure style="background:'+esc(c.hex)+';color:'+(c.dark?"#fff":"#000")+'">'+mark(logos[0],c)+'<figcaption class="mono">'+esc(c.name)+'</figcaption></figure>'}).join("")+'</div>'));
+  }
+  var all=cols.concat(b.also||[]).sort(function(x,y){return (x.hex==="#FFFFFF")-(y.hex==="#FFFFFF")});
+  if(all.length){
+    var cs2=el("section","bk-sec",head("Colour","Press a colour to copy its code.")+'<div class="bk-cols"></div>'), row=cs2.querySelector(".bk-cols");
+    all.forEach(function(c){
+      var x=el("button","bk-col",'<i style="background:'+esc(c.hex)+'"></i><b>'+esc(c.name)+'</b><span class="mono">'+esc(c.hex.toUpperCase())+'</span>'+(c.note?'<small>'+esc(c.note)+'</small>':''));
+      x.type="button"; x.setAttribute("aria-label","Copy "+c.name+", "+c.hex);
+      x.onclick=function(){var sp=x.querySelector(".mono"),t=c.hex.toUpperCase();function ok(){sp.textContent="Copied";setTimeout(function(){sp.textContent=t},1200)}
+        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){});};
+      row.appendChild(x);
+    });
+    d.appendChild(cs2);
+  }
+  if((b.type2||[]).length)d.appendChild(el("section","bk-sec",head("Typefaces","As named in the brand files.")+'<div class="bk-type">'+b.type2.map(function(t){
+    return '<div><span class="mono">Typeface</span><b>'+esc(t[0])+'</b>'+(t[1]?'<p>'+esc(t[1])+'</p>':'')+'</div>'}).join("")+'</div>'));
+  if((b.pages||[]).length){
+    var ps=el("section","bk-sec",head("From the brand book","Pages from the brand files.")), g=el("div","bk-pages"), srcs=b.pages.map(function(p){return p[0]});
+    b.pages.forEach(function(p,i){
+      var f=el("figure","",'<button type="button"><img loading="lazy" alt="'+esc(p[1])+'" src="'+esc(p[0])+'"></button><figcaption>'+esc(p[1])+'</figcaption>');
+      f.querySelector("button").onclick=function(){zoom(srcs,i)}; g.appendChild(f);
+    });
+    ps.appendChild(g); d.appendChild(ps);
+  }
   return d;
 }
 
@@ -832,6 +883,7 @@ function editBlock(p,i){
     return;
   }
   var K=KIND[b.type], str=b.type==="gallery"||b.type==="shoot";
+  if(!K){toast("This block is edited in projects.js, not here.",true);return}
   var items=b.items.map(function(x){return str?{src:x}:clone(x)});
   ed.innerHTML="";
   var f=el("form","wide","<h2>"+esc((ADD.filter(function(a){return a[0]===b.type})[0]||[0,b.type])[1])+"</h2>"); f.method="dialog";

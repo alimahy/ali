@@ -378,8 +378,87 @@ window.PROJECTS=[
   ],
   "blocks": [
    {
+    "note": "One mark, drawn in a single colour, with a wordmark and a round stamp. It runs in dark green, lime or white.",
+    "logos": [
+     {
+      "name": "Symbol",
+      "src": "media/brand/nexora/symbol.svg",
+      "mono": true,
+      "r": 1.25
+     },
+     {
+      "name": "Wordmark and tagline",
+      "src": "media/brand/nexora/wordmark.svg",
+      "mono": true,
+      "r": 3.44
+     },
+     {
+      "name": "Stamp",
+      "src": "media/brand/nexora/stamp.svg",
+      "mono": true,
+      "r": 1
+     }
+    ],
+    "colours": [
+     {
+      "name": "Dark green",
+      "hex": "#223C3F",
+      "dark": true,
+      "ink": "#D9E286"
+     },
+     {
+      "name": "Lime",
+      "hex": "#D9E286",
+      "ink": "#223C3F"
+     },
+     {
+      "name": "White",
+      "hex": "#FFFFFF",
+      "ink": "#223C3F"
+     }
+    ],
+    "type2": [
+     [
+      "Co Headline Arabic",
+      "Arabic and Latin, bold and light"
+     ],
+     [
+      "Acumin Variable Concept",
+      ""
+     ],
+     [
+      "Righteous",
+      "Section titles in the brand book"
+     ]
+    ],
+    "pages": [
+     [
+      "media/brand/nexora/safe-space.jpg",
+      "Logo and safe space"
+     ],
+     [
+      "media/brand/nexora/variations.jpg",
+      "Logo variations"
+     ],
+     [
+      "media/brand/nexora/pattern.jpg",
+      "Pattern on banners"
+     ],
+     [
+      "media/brand/nexora/stamp-page.jpg",
+      "Stamp"
+     ],
+     [
+      "media/brand/nexora/wall.jpg",
+      "Logo on the office wall, with sizes"
+     ]
+    ],
+    "type": "brand",
+    "label": "Brand system"
+   },
+   {
     "type": "gallery",
-    "label": "Identity",
+    "label": "Identity in use",
     "items": [
      "nexora-logo",
      "nexora-key",
@@ -459,8 +538,76 @@ window.PROJECTS=[
   ],
   "blocks": [
    {
+    "note": "The rebrand: a new symbol, the name with its tagline, and a set of shapes that builds the pattern.",
+    "logos": [
+     {
+      "name": "Horizontal",
+      "src": "media/brand/zawaya/horizontal.png",
+      "white": "media/brand/zawaya/horizontal-white.png"
+     },
+     {
+      "name": "Stacked",
+      "src": "media/brand/zawaya/stacked.png",
+      "white": "media/brand/zawaya/stacked-white.png"
+     },
+     {
+      "name": "Symbol",
+      "src": "media/brand/zawaya/symbol.png",
+      "white": "media/brand/zawaya/symbol-white.png"
+     },
+     {
+      "name": "Wordmark",
+      "src": "media/brand/zawaya/wordmark.png",
+      "white": "media/brand/zawaya/wordmark-white.png"
+     }
+    ],
+    "colours": [
+     {
+      "name": "White",
+      "hex": "#FFFFFF"
+     },
+     {
+      "name": "Teal",
+      "hex": "#14525E",
+      "dark": true
+     }
+    ],
+    "also": [
+     {
+      "name": "Orange",
+      "hex": "#FF931E"
+     }
+    ],
+    "type2": [
+     [
+      "Co Headline",
+      ""
+     ],
+     [
+      "Poppins",
+      ""
+     ]
+    ],
+    "pages": [
+     [
+      "media/brand/zawaya/shapes.jpg",
+      "Shapes and the pattern they build"
+     ],
+     [
+      "media/brand/zawaya/cards.jpg",
+      "Business card"
+     ],
+     [
+      "media/brand/zawaya/envelope.jpg",
+      "Envelope"
+     ]
+    ],
+    "type": "brand",
+    "label": "Brand system"
+   },
+   {
     "type": "gallery",
-    "label": "Rebrand",
+    "label": "Rebrand in use",
     "items": [
      "zawaya-cover",
      "zawaya-logo",
@@ -488,6 +635,78 @@ window.PROJECTS=[
    "Campaign"
   ],
   "blocks": [
+   {
+    "note": "The mark was redrawn on an isometric grid and the name reset in Poppins, for a sharper logo. The same grid builds the pattern.",
+    "logos": [
+     {
+      "name": "Horizontal",
+      "src": "media/brand/centro/horizontal.svg",
+      "white": "media/brand/centro/horizontal-white.svg"
+     },
+     {
+      "name": "Vertical",
+      "src": "media/brand/centro/vertical.svg",
+      "white": "media/brand/centro/vertical-white.svg"
+     }
+    ],
+    "colours": [
+     {
+      "name": "White",
+      "hex": "#FFFFFF"
+     },
+     {
+      "name": "Navy",
+      "hex": "#002B49",
+      "dark": true,
+      "note": "Pantone 7463 C"
+     }
+    ],
+    "also": [
+     {
+      "name": "Gold",
+      "hex": "#D0B787",
+      "note": "Pantone 7502 C"
+     }
+    ],
+    "type2": [
+     [
+      "Poppins SemiBold",
+      "The name in the logo"
+     ],
+     [
+      "Poppins Regular",
+      "The line under it"
+     ]
+    ],
+    "pages": [
+     [
+      "media/brand/centro/grid.jpg",
+      "The mark on its isometric grid"
+     ],
+     [
+      "media/brand/centro/logo.jpg",
+      "What changed in the logo"
+     ],
+     [
+      "media/brand/centro/pattern-build.jpg",
+      "Building the pattern"
+     ],
+     [
+      "media/brand/centro/pattern.jpg",
+      "Pattern"
+     ],
+     [
+      "media/brand/centro/lines.jpg",
+      "Line graphic"
+     ],
+     [
+      "media/brand/centro/palette.jpg",
+      "Palette and tints"
+     ]
+    ],
+    "type": "brand",
+    "label": "Brand system"
+   },
    {
     "type": "book",
     "label": "Brand book",
