@@ -325,3 +325,13 @@ dialog#light{background:rgba(8,8,8,.86);backdrop-filter:blur(18px);-webkit-backd
 /* header logo: the plain white mark, no tile behind it */
 .mark{width:auto;height:auto;border-radius:0;background:none}
 .mark img{width:38px;height:auto}
+
+/* ---------- edit mode, only on this computer ---------- */
+.edbar{background:var(--surface-2);border-radius:20px}.edbar .btn,.edbar select{background:var(--surface-3);border:0;border-radius:99px;color:#fff}
+.edbar .mono,.tools .grip{background:var(--yellow);color:#131313}.edbar .btn.primary,.btools .btn.primary{background:var(--purple)}
+.tools button{background:var(--surface-3);color:#fff;border-radius:8px}.tools .grip{border-radius:8px}.tools button:hover{background:var(--purple)}
+.mv .btn,.btools .btn,.btools select,.ptools .btn{background:var(--surface-2);color:#fff;border:0;border-radius:99px}
+.toast{background:var(--surface-3);border-radius:14px}.toast.bad{background:#b3232e}
+dialog#ed{background:var(--surface-1);color:#fff;border-radius:28px}
+#ed input:not([type=checkbox]),#ed textarea,#ed select{background:var(--surface-2);color:#fff;border:1px solid var(--stroke-2);border-radius:14px}
+.item{border-radius:14px}.item>img,.item>.ph{background:var(--surface-3)}

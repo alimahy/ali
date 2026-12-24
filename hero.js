@@ -17,6 +17,8 @@ float snoise(vec2 v){
   vec3 g; g.x=a0.x*x0.x+h.x*x0.y; g.yz=a0.yz*x12.xz+h.yz*x12.yw;
   return 130.0*dot(m,g);
 }
+/* the Centra ramp: orange, magenta, purple */
+vec3 ramp(float t){ t=clamp(t,0.0,1.0); vec3 o=vec3(1.0,.565,.184),m=vec3(.82,.37,.64),p=vec3(.50,.29,1.0); return t<.5?mix(o,m,t*2.0):mix(m,p,t*2.0-1.0); }
 float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 /* 1 = liquid photo, 0 = particles. The edge wanders, and the pointer trail flips it. */
 /* scanner: x = height of the line, y = how clear the scanned part is (1 while held, 0 once it has dissolved again),
@@ -54,16 +56,17 @@ void main(){
   a*=smoothstep(.12,.88,m+(g-.5)*.7);
   vec3 col=mix(c.rgb,blur.rgb,edge*.85);
   col=(col-.5)*1.12+.5; col+=(g-.5)*.07;
+  col*=mix(vec3(1.0),ramp(1.0-uv.x*.9+(uv.y-.5)*.4)*1.55,.2*(1.0-cl*.6));
   float band=smoothstep(.02,.45,m)*(1.0-smoothstep(.45,.95,m));
-  col=mix(col,vec3(.757,.153,.176),band*.3);
+  col=mix(col,ramp(1.0-uv.y),band*.5);
   col=mix(col,(c.rgb-.5)*1.2+.5,cl*.9);
-  float ln=uv.y-uScan.x; col+=vec3(.757,.153,.176)*exp(-ln*ln/.00012)*.55*uScan.z;
+  float ln=uv.y-uScan.x; col+=ramp(uv.x)*exp(-ln*ln/.00012)*.7*uScan.z;
   gl_FragColor=vec4(col,a);
 }`;
 
 const PTS_V = `attribute vec2 aUv; attribute vec3 aRnd; attribute float aDust;
 uniform sampler2D uTex,uTrail; uniform float uT,uSize,uFade,uDepth,uGain; uniform vec4 uRect; uniform vec2 uM;
-varying float vA; varying float vRed; varying float vSoft;
+varying float vA; varying float vRed; varying float vSoft; varying vec3 vC;
 ${NOISE}
 void main(){
   vec4 tr=texture2D(uTrail,aUv);
@@ -92,14 +95,15 @@ void main(){
   float body=smoothstep(.05,.6,kv)*(.07+lum*.62)*(1.0+near*1.4)*mix(1.0,smoothstep(-.02,.2,p.y),uFade);
   vA=mix(body,.5*smoothstep(1.25,1.0,max(abs(p.x-.5),abs(p.y-.5))*2.0),aDust)*tw/(1.0+blur*5.0+blur*blur*16.0);
   vRed=step(.975,aRnd.y); vSoft=clamp(blur*1.2,0.0,1.0);
+  vC=mix(ramp(1.05-p.y*.95+(aRnd.x-.5)*.35),vec3(1.0),clamp(lum*.6-.08,0.0,.6)*(1.0-aDust));
   gl_PointSize=uSize*(.5+lum*1.05)*(.55+aRnd.z*.9)*(1.0+vRed*.8)*(1.0+max(z,-.6)*.55)*(1.0+blur*2.4);
   gl_Position=projectionMatrix*viewMatrix*vec4(uRect.xy+p*uRect.zw,0.0,1.0);
 }`;
 
-const PTS_F = `precision highp float; varying float vA; varying float vRed; varying float vSoft;
+const PTS_F = `precision highp float; varying float vA; varying float vRed; varying float vSoft; varying vec3 vC;
 void main(){ float d=length(gl_PointCoord-.5);
   float a=mix(smoothstep(.5,.12,d),smoothstep(.5,.38,d)*(.75+.25*smoothstep(.2,.45,d)),vSoft)*vA; if(a<.004)discard;
-  gl_FragColor=vec4(mix(vec3(1.0),vec3(.93,.2,.22),vRed),a); }`;
+  gl_FragColor=vec4(mix(vC*1.25,vec3(1.0,.94,.39),vRed),a); }`;
 
 export function initHero(host) {
   return run({ host, stage: host.querySelector(".hero-stage"), cvx: host.querySelector(".cvx"), src: "hero/portrait.webp", depth: 1, fade: 1, gain: 1, cv: true, loose: 1, scan: true,
@@ -221,6 +225,13 @@ function run(o) {
     }
 
     const t0 = performance.now();
+    /* About: the scan waits until the figure is on screen, starts from the top, and starts again on every return */
+    let s0 = o.sweep ? 0 : t0;
+    if (o.sweep) {
+      const start = new IntersectionObserver(e => { const x = e[e.length - 1];
+        if (!x.isIntersecting) s0 = 0; else if (!s0 && x.intersectionRatio >= .3) s0 = performance.now(); }, { threshold: [0, .3] });
+      start.observe(o.sweep.parentNode); cleanup.push(() => start.disconnect());
+    }
     function frame() {
       if (!still) raf = requestAnimationFrame(frame);
       if (!seen && !still) return;
@@ -228,8 +239,8 @@ function run(o) {
       if (!still) { U.uM.value.x += (aim.x - U.uM.value.x) * .05; U.uM.value.y += (aim.y - U.uM.value.y) * .05; }
       U.uT.value = still ? 8.5 : (performance.now() - t0) / 1000 + 6;
       if (o.scan && !still) { /* 13 s loop: the line scans top to bottom (4 s) and leaves the picture clear, it holds, then dissolves back into particles */
-        const ph = (performance.now() - t0) / 1000 / 13 % 1, y = 1.04 - Math.min(1, ph / .31) * 1.1;
-        const e = Math.min(1, Math.max(0, (ph - .62) / .2)), hold = 1 - e * e * (3 - 2 * e);
+        const ph = s0 ? (performance.now() - s0) / 1000 / 13 % 1 : 0, y = 1.04 - Math.min(1, ph / .31) * 1.1;
+        const e = Math.min(1, Math.max(0, (ph - .62) / .2)), hold = s0 ? 1 - e * e * (3 - 2 * e) : 0;
         U.uScan.value.set(y, hold, 1, o.loose);
         if (sweep) {
           sweep.style.opacity = y > .01 && y < .99 ? 1 : 0;

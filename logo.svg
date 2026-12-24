@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 265.78 193.84">
-  <defs>
+  <defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#FF902F"/><stop offset=".52" stop-color="#C75C9F"/><stop offset="1" stop-color="#723CEB"/></linearGradient>
     <style>
       .cls-1 {
-        fill: #c1272d;
+        fill: url(#r);
         stroke-width: 0px;
       }
     </style>

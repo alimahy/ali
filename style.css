@@ -1,10 +1,10 @@
-@font-face{font-family:Alexandria;src:url(fonts/alexandria-latin-v6.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Layout of the portfolio, unchanged; colours point at Centra's dark surfaces. The Centra look is in centra.css. */
 /* black, white, and the red of the logo */
-:root{--ink:#0a0a0a;--paper:#fff;--soft:#f3f3f1;--mute:#6a6a6a;--line:rgba(10,10,10,.14);--red:#c1272d;--pad:clamp(18px,4.5vw,64px);
-  --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{--ink:#fff;--paper:#0b0b0b;--soft:#1a1a1a;--mute:rgba(255,255,255,.62);--line:rgba(255,255,255,.1);--red:#a98bff;--pad:clamp(18px,4.5vw,64px);
+  --mono:var(--font);--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--paper);color:var(--ink);font:400 16px/1.6 Alexandria,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button,select,input,textarea{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer}
@@ -35,7 +35,7 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid rgba(255,255,255
 .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn:disabled{opacity:.35;cursor:default}
 .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
-.btn.primary:hover{background:#a11f25;border-color:#a11f25}
+.btn.primary:hover{background:#723ceb;border-color:#723ceb}
 
 /* ---------- hero ---------- */
 .hero{position:relative;height:100svh;min-height:600px;background:#000;color:#fff;overflow:hidden;isolation:isolate}
@@ -43,7 +43,7 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid rgba(255,255,255
 .hero-stage canvas{width:100%;height:100%;display:block}
 .hero-still{position:absolute;right:4%;bottom:0;height:96%;width:auto;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
 /* soft blurred light behind the portrait and film grain over everything, so no edge reads as a hard cut */
-.hero::before{content:"";position:absolute;z-index:-1;right:-8%;top:8%;width:min(78vw,120vh);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.13),rgba(193,39,45,.07) 55%,transparent);filter:blur(50px)}
+.hero::before{content:"";position:absolute;z-index:-1;right:-8%;top:8%;width:min(78vw,120vh);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.13),rgba(199,92,159,.07) 55%,transparent);filter:blur(50px)}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,#000 92%);pointer-events:none}
 .grain{position:absolute;inset:-50%;pointer-events:none;opacity:.2;mix-blend-mode:overlay;z-index:3;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.2 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -70,7 +70,7 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid rgba(255,255,255
 .cvbox.face i:nth-child(2){right:0;transform:scaleX(-1)}
 .cvbox.face i:nth-child(3){bottom:0;transform:scaleY(-1)}
 .cvbox.face i:nth-child(4){right:0;bottom:0;transform:scale(-1)}
-.cvbox.face::after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(193,39,45,.9),transparent);animation:scan 4.5s ease-in-out infinite}
+.cvbox.face::after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(199,92,159,.9),transparent);animation:scan 4.5s ease-in-out infinite}
 @keyframes scan{0%,100%{top:4%}50%{top:96%}}
 .cvbox span{position:absolute;left:0;bottom:100%;margin-bottom:7px;background:var(--red);padding:2px 7px;white-space:nowrap}
 .cvbox em{position:absolute;left:0;top:100%;margin-top:7px;font-style:normal;color:#d0d0d0;white-space:nowrap;text-transform:uppercase}
@@ -139,7 +139,7 @@ footer{background:var(--ink);color:#9a9a9a;border-top:1px solid rgba(255,255,255
 .node::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;background:var(--ink);border-radius:50%}
 .node.study::before{background:var(--paper);border:2px solid var(--ink)}
 .node.own::before{background:var(--red)}
-.era:first-child .node:first-child::before{background:var(--red);box-shadow:0 0 0 5px rgba(193,39,45,.18)}
+.era:first-child .node:first-child::before{background:var(--red);box-shadow:0 0 0 5px rgba(199,92,159,.18)}
 .yr{color:var(--mute);padding-top:4px}
 .node h4{font-size:20px;letter-spacing:-.015em}
 .org{color:var(--mute);font-size:14.5px}
@@ -365,8 +365,8 @@ dialog#ed::backdrop{background:rgba(0,0,0,.6)}
 .person span{position:absolute;left:-1px;top:100%;margin-top:6px;color:#9a9a9a;font-size:10px;white-space:nowrap}
 .sweep{position:absolute;left:6%;right:6%;height:1px;top:2%;background:linear-gradient(90deg,transparent,var(--red),transparent);animation:sweep 6s ease-in-out infinite}
 @keyframes sweep{0%,100%{top:2%}50%{top:96%}}
-.pt{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border:1.5px solid var(--red);background:rgba(193,39,45,.25);z-index:2}
-.pt::after{content:"";position:absolute;inset:-6px;border:1px solid rgba(193,39,45,.6);animation:ping 2.4s ease-out infinite}
+.pt{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border:1.5px solid var(--red);background:rgba(199,92,159,.25);z-index:2}
+.pt::after{content:"";position:absolute;inset:-6px;border:1px solid rgba(199,92,159,.6);animation:ping 2.4s ease-out infinite}
 @keyframes ping{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.5);opacity:0}}
 .notes{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:1% 0 3%}
 .nl{align-items:flex-end;text-align:right}.nr{align-items:flex-start}
@@ -496,9 +496,9 @@ body.inf .pagenav a{pointer-events:auto;margin:0;background:var(--paper);color:v
 @keyframes hudin{from{opacity:0;transform:translateY(8px)}}
 
 /* scanner line of the hero, moved by hero.js (the picture clears just behind it) */
-.scanline{position:absolute;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:0 0 12px rgba(193,39,45,.7);transition:opacity .3s}
+.scanline{position:absolute;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:0 0 12px rgba(199,92,159,.7);transition:opacity .3s}
 .cvx.live .cvbox.face::after{display:none}
-.sweep{box-shadow:0 0 12px rgba(193,39,45,.7);transition:opacity .3s}
+.sweep{box-shadow:0 0 12px rgba(199,92,159,.7);transition:opacity .3s}
 
 /* ---------- call-to-action buttons: vector icons, contact as a grid of squares ---------- */
 .ico{width:1.25em;height:1.25em;flex:none}

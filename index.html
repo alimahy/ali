@@ -16,17 +16,20 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ali Mahmoud Youssef, Senior Product Designer and Art Director. I design it, then I build it.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0B0B0B">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ali Mahmoud Youssef","jobTitle":"Senior Product Designer & Art Director","url":"https://alimahy.github.io/ali/","image":"https://alimahy.github.io/ali/hero/og.jpg","address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"knowsLanguage":["ar","en"],"knowsAbout":["Product design","UX/UI design","Design systems","Arabic and RTL interface design","Brand identity","Art direction","Web development"],"alumniOf":"Akhbar El Youm Academy","sameAs":["https://linkedin.com/in/alimahy","https://behance.net/alimahmoudy","https://github.com/alimahy","https://vimeo.com/alimahy"]}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="centra/colors.css"><link rel="stylesheet" href="centra/typography.css"><link rel="stylesheet" href="centra/spacing.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="centra.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
 </head>
 <body class="home">
 <a class="skip" href="#app">Skip to content</a>
 <header class="top">
-  <a class="brand" href="#/"><img src="logo.svg" alt="" width="40" height="29"><span>Ali Mahmoud Youssef</span></a>
-  <nav aria-label="Main">
+  <a class="brand" href="#/"><i class="mark"><img src="logo-white.svg" alt="" width="22" height="16"></i><span>Ali Mahmoud Youssef</span></a>
+  <nav aria-label="Main"><i class="ind" aria-hidden="true"></i>
     <a href="#/work" data-go="work">Work</a>
     <a href="#/timeline" data-go="timeline">Timeline</a>
     <a href="#about" data-go="about">About</a>
@@ -34,6 +37,7 @@
     <a class="cvlink" href="cv/Ali-Mahmoud-Youssef_CV.pdf" download>CV ↓</a>
   </nav>
 </header>
+<div class="pbar" aria-hidden="true"></div>
 <main id="app"></main>
 <noscript><div style="max-width:720px;margin:120px auto;padding:0 24px">
 <h1>Ali Mahmoud Youssef · Senior Product Designer &amp; Art Director</h1>
@@ -47,6 +51,7 @@
 <script src="books.js"></script>
 <script src="timeline.js"></script>
 <script type="module">import {initHero,initFigure} from "./hero.js"; window.initHero=initHero; window.initFigure=initFigure; dispatchEvent(new Event("hero-ready"));</script>
+<script src="fx.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

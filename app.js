@@ -46,7 +46,7 @@ function explore(sec){
             ["timeline","Timeline","How I got here","2014 → now · "+jobs+" roles, from first apps to whole platforms"]];
   var pick=el("nav","pick"); pick.setAttribute("aria-label","Choose what to see");
   opts.forEach(function(o,i){
-    var b=el("a","opt",'<span class="mono">['+(i?"B":"A")+'] '+esc(o[2])+'</span><b>'+esc(o[1])+'</b><small>'+esc(o[3])+'</small><i class="br"></i><em class="mono">'+(i?"Open →":"← Open")+'</em>');
+    var b=el("a","opt",'<i class="blob"></i><span class="mono">'+esc(o[2])+'</span><b>'+esc(o[1])+'</b><small>'+esc(o[3])+'</small><i class="br"></i><em class="mono">'+(i?"Open →":"← Open")+'</em>');
     b.href="#/"+o[0]; pick.appendChild(b);
   });
   sec.appendChild(pick);
@@ -61,9 +61,24 @@ function featured(sec){
     var a=el("a","card size-"+(i===0?"l":i<3?"m":"s")); a.href="#/"+p.id; a.innerHTML=cardHTML(p,i<3);
     grid.appendChild(a);
   });
+  if(window.showcase)sec.appendChild(window.showcase(list,{img:img,cat:CAT,esc:esc,cleanups:cleanups,still:still}));
   sec.appendChild(grid);
   var more=el("p","featmore",'<a class="btn primary" href="#/work">'+ico("work")+'All '+shown().length+' projects</a><a class="btn" href="#/timeline">Career timeline →</a>');
   sec.appendChild(more);
+}
+/* numbers already published in the case studies, read from projects.js so they cannot drift */
+function stats(){
+  var want=[["hos","600+","hot"],["hos","168","pts"],["hos","15","bars"],["cycle","5,700+",""]], out=[];
+  want.forEach(function(w){
+    var p=shown().filter(function(x){return x.id===w[0]})[0]; if(!p)return;
+    (p.blocks||[]).forEach(function(b){if(b.type!=="case")return;(b.facts||"").split("\n").forEach(function(l){
+      var f=l.split("|"); if(f.length<2||f[0].trim()!==w[1])return;
+      var n=parseInt(w[1],10), viz=w[2]==="pts"||w[2]==="bars"?'<div class="viz '+w[2]+'" aria-hidden="true">'+Array(n+1).join("<i></i>")+'</div>':'';
+      out.push('<a class="stat '+w[2]+'" href="#/'+p.id+'"><b class="n">'+esc(w[1])+'</b><p>'+esc(f[1].trim())+'</p>'+viz+'<span>'+esc(p.title)+' <em>→</em></span></a>');
+    })});
+  });
+  if(!out.length)return null;
+  var s=el("section","stats",out.join("")); s.setAttribute("aria-label","Numbers from the work"); return s;
 }
 function page(k){
   from=k; var o=k==="work"?"timeline":"work";
@@ -73,12 +88,13 @@ function page(k){
 }
 function home(){
   app.appendChild(hero());
-  app.appendChild(el("div","orgs",'<span class="mono">Roles at</span><ul>'+(ME.orgs||[]).map(function(o){return "<li>"+esc(o)+"</li>"}).join("")+'</ul>'));
+  app.appendChild(el("div","orgs",'<span class="mono">Roles at</span><div class="mq"><div class="mq-in">'+[0,1,2,3].map(function(c){return '<ul'+(c?' aria-hidden="true"':'')+'>'+(ME.orgs||[]).map(function(o){return "<li>"+esc(o)+"</li>"}).join("")+'</ul>'}).join("")+'</div></div>'));
+  var st=stats(); if(st)app.appendChild(st);
   var order=(LAYOUT.sections||[]).filter(function(k){return SECTIONS[k]});
   Object.keys(SECTIONS).forEach(function(k){if(order.indexOf(k)<0)order.push(k)});
   order.forEach(function(k,i){
     var s=el("section","sec sec-"+k); s.id=k;
-    var h=el("header","sech",'<span class="mono idx">['+("0"+(i+1))+' / '+esc(SECTIONS[k][0]).toUpperCase()+']</span>');
+    var h=el("header","sech",'<span class="mono idx">'+esc(SECTIONS[k][0])+'</span>');
     if(EDIT){
       var mv=el("span","mv");
       mv.appendChild(btn("↑ Move section up",function(){move(order,i,-1)}));mv.appendChild(btn("↓ Down",function(){move(order,i,1)}));
@@ -94,16 +110,16 @@ function hero(){
   var s=el("section","hero",
     '<div class="hero-stage" aria-hidden="true"></div>'+
     '<div class="cvx" aria-hidden="true"><div class="cross"><b></b></div></div>'+
-    '<div class="grain" aria-hidden="true"></div>'+
+    '<div class="aura" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>'+
     '<div class="hero-text">'+
       '<p class="mono kicker"><i></i>'+esc(ME.name)+' · Cairo</p>'+
-      '<h1>I design it,<br>then I <em>build</em> it.</h1>'+
+      '<h1>I design it,<br>then I <em class="grad">build it.</em></h1>'+
       '<p class="role">'+esc(ME.title)+'</p>'+
       '<p class="lead">'+esc(ME.fields)+', plus web, 3D, motion and print. Designing since 2018, writing code since 2014. '+esc(ME.now)+'</p>'+
       '<div class="cta"><a class="btn primary" href="#/work">'+ico("work")+'See the work</a><a class="btn" href="'+esc(ME.cv)+'" download>'+ico("cv")+'Download CV</a><a class="btn" href="#contact" data-go="contact">'+ico("mail")+'Get in touch</a></div>'+
       '<p class="mono avail"><i></i>'+esc(ME.open)+'<span>'+esc(ME.where)+'</span></p>'+
     '</div>'+
-    '<ul class="mono hero-meta" aria-hidden="true"><li>BRAND</li><li>PRODUCT · UX/UI</li><li>WEB · CODE</li><li>3D</li><li>MOTION</li><li>PRINT</li></ul>');
+    '<ul class="mono hero-meta" aria-hidden="true"><li>Brand</li><li>Product · UX/UI</li><li>Web · code</li><li>3D</li><li>Motion</li><li>Print</li></ul>');
   function go(){sliding.then(function(){if(s.isConnected&&window.initHero)cleanups.push(window.initHero(s))})} /* start the 3D only once the page slide is over */
   if(window.initHero)requestAnimationFrame(go);else addEventListener("hero-ready",go,{once:true});
   return s;
@@ -121,6 +137,7 @@ function filterBar(change){
   });
   return bar;
 }
+function coverOf(p){return p.cover?(/[\/]/.test(p.cover)?p.cover:"media/thumb/"+p.cover+".jpg"):"media/video/"+p.poster+".jpg"}
 function cardHTML(p,big){
   /* cards load a small copy of the cover (media/thumb, made by _tools/make-thumbs.py); the full picture is the fallback */
   var full=p.cover?img(p.cover):p.poster?"media/video/"+p.poster+".jpg":"", src=p.cover&&!big&&!/[\/]/.test(p.cover)?"media/thumb/"+p.cover+".jpg":full;
@@ -135,7 +152,7 @@ function work(sec){
   if(view==="infinite")sec.appendChild(el("p","mono infnote","Visitors see these as an endless grid they can drag in any direction. Arrange the order here."));
   var bar=filterBar(fill), grid=el("div","grid view-"+(view==="infinite"?"grid":view));
   function fill(){
-    grid.innerHTML="";
+    var was=window.FX&&FX.rects(grid); grid.innerHTML="";
     shown().filter(function(p){return inCat(p,filter)}).forEach(function(p){
       var size=p.size||(p.cat==="case"?"l":"s");
       var a=el("a","card size-"+size+(p.hidden?" off":"")); a.href="#/"+p.id; a.dataset.id=p.id;
@@ -143,6 +160,7 @@ function work(sec){
       if(EDIT)cardTools(a,p,fill);
       grid.appendChild(a);
     });
+    if(was)FX.flip(grid,was);
   }
   fill(); sec.appendChild(bar); sec.appendChild(grid);
 }
@@ -279,7 +297,7 @@ function about(sec){
   var svg=document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.setAttribute("class","wires"); svg.setAttribute("aria-hidden","true");
   var cols={l:el("div","notes nl"),r:el("div","notes nr")}, items=[];
   notes.forEach(function(n,i){
-    var d=el("div","note",'<span class="mono tag">['+("0"+(i+1))+'] '+esc(n[3])+'</span>'+(n[4]?'<b>'+esc(n[4])+'</b>':'')+'<p>'+esc(n[5])+'</p>');
+    var d=el("div","note",'<span class="mono tag">'+("0"+(i+1))+' · '+esc(n[3])+'</span>'+(n[4]?'<b>'+esc(n[4])+'</b>':'')+'<p>'+esc(n[5])+'</p>');
     d.style.setProperty("--d",(i*90)+"ms"); cols[n[0]].appendChild(d);
     var dot=el("i","pt"); dot.style.left=(n[1]*100)+"%"; dot.style.top=(n[2]*100)+"%"; fig.appendChild(dot);
     var line=document.createElementNS("http://www.w3.org/2000/svg","polyline"); svg.appendChild(line);
@@ -297,7 +315,7 @@ function about(sec){
   });
   function show(k,user){
     at=(k+seq.length)%seq.length; var i=seq[at], n=notes[i];
-    hud.querySelector(".tag").textContent="["+("0"+(i+1))+"] "+n[3];
+    hud.querySelector(".tag").textContent=("0"+(i+1))+" · "+n[3];
     hud.querySelector(".cnt").textContent=("0"+(at+1))+" / "+("0"+seq.length);
     hud.querySelector("b").textContent=n[4]; hud.querySelector("b").hidden=!n[4];
     hud.querySelector("p").textContent=n[5];
@@ -333,7 +351,7 @@ function about(sec){
   show(0);
   var ro=new ResizeObserver(wire); ro.observe(st);
   var img=fig.querySelector("img"); if(!img.complete)img.addEventListener("load",wire);
-  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){st.classList.add("in");io.disconnect()}},{threshold:.25}); io.observe(st);
+  var io=new IntersectionObserver(function(e){var x=e[e.length-1];if(!x.isIntersecting)st.classList.remove("in");else if(x.intersectionRatio>=.25)st.classList.add("in")},{threshold:[0,.25]}); io.observe(st);
   cleanups.push(function(){ro.disconnect();io.disconnect()});
   var rows=function(a){return a.map(function(x){return '<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join("")};
   sec.appendChild(el("div","tools-row",'<h3 class="mono">Tools and technologies</h3><dl class="kv3">'+rows(ME.tools)+'</dl>'+
@@ -363,7 +381,7 @@ function squares(){
 }
 function contact(){
   var s=el("section","contact"); s.id="contact";
-  s.innerHTML='<div class="cpin"><span class="mono idx">[CONTACT]</span><h2>Open to full-time roles<br>and freelance projects.</h2>'+
+  s.innerHTML='<div class="cpin"><span class="mono idx">Contact</span><h2>Open to full-time roles<br>and freelance projects.</h2>'+
     '<div class="cgrid">'+squares()+'</div><p class="mono loc">'+esc(ME.place)+' · '+esc(ME.where)+'</p>'+
     '<p class="cfoot"><span>© '+esc(ME.name)+' · Cairo</span><span class="mono">Designed and built by me</span></p></div>';
   /* the section is pinned while the page scrolls on: that scroll slides the row of squares sideways,
@@ -392,8 +410,9 @@ function project(p){
   var facts=[["Category",CAT[p.cat]],["Year",p.year],["Role",p.role],["Client",p.client],["AI",p.ai?"AI-assisted":""]]
     .filter(function(f){return f[1]}).map(function(f){return "<div><dt>"+f[0]+"</dt><dd>"+esc(f[1])+"</dd></div>"}).join("");
   var links=(p.links||[]).map(function(l){return '<a class="btn primary" target="_blank" rel="noopener" href="'+esc(safeUrl(l[1]))+'">'+esc(l[0]||host(l[1]))+' ↗</a>'}).join("");
-  var head=el("section","phead",'<div><span class="mono idx">['+esc((CAT[p.cat]||"").toUpperCase())+']</span><h1>'+esc(p.title)+'</h1><p class="sum">'+esc(p.summary)+'</p>'+
-    (links?'<div class="plinks">'+links+'</div>':'')+'<div class="tags">'+(p.tags||[]).map(function(t){return "<span>"+esc(t)+"</span>"}).join("")+'</div></div><dl class="facts">'+facts+'</dl>');
+  var head=el("section","phead",'<div><span class="mono idx">'+esc(CAT[p.cat]||"")+'</span><h1>'+esc(p.title)+'</h1><p class="sum">'+esc(p.summary)+'</p>'+
+    (links?'<div class="plinks">'+links+'</div>':'')+'<div class="tags">'+(p.tags||[]).map(function(t){return "<span>"+esc(t)+"</span>"}).join("")+'</div></div><div class="fcard">'+(p.cover||p.poster?'<div class="cover"><img alt="" src="'+esc(coverOf(p))+'"></div>':'')+'<dl class="facts">'+facts+'</dl></div>');
+  if(p.cover||p.poster){var gl=el("div","glow"); gl.setAttribute("aria-hidden","true"); gl.style.backgroundImage='url("'+coverOf(p)+'")'; head.appendChild(gl)}
   app.appendChild(head);
   if(EDIT)projectTools(head,p);
   var blocks=(p.blocks||[]).filter(function(b){return RENDER[b.type]&&(EDIT||!b.hidden)});
@@ -1004,12 +1023,15 @@ function route(keep){
       else jump(back&&scrolls[key]!=null?scrolls[key]:0);
     }
     solid();
+    if(window.FX)FX.scan(app,{ready:function(){return sliding},cleanups:cleanups,key:key,morph:morph});
   }
   if(keep===true||prev===null||prev===key||still||!document.startViewTransition){swap();return}
   document.documentElement.dataset.dir=left?"back":"fwd";
-  sliding=document.startViewTransition(swap).finished.catch(function(){});
+  var shot=p&&window.FX&&FX.takeShot(p.id), morph=!!shot;
+  if(shot)shot.style.viewTransitionName="cover";
+  sliding=document.startViewTransition(swap).finished.catch(function(){}).then(function(){var c=app.querySelector(".cover");if(c)c.style.viewTransitionName=""});
 }
-function solid(){top.classList.toggle("solid",!document.body.classList.contains("home")||scrollY>innerHeight-90)}
+function solid(){top.classList.toggle("solid",!document.body.classList.contains("home")||scrollY>80)}
 addEventListener("scroll",solid,{passive:true});
 addEventListener("hashchange",function(){route()});
 document.addEventListener("click",function(e){
