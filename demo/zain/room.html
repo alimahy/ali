@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zain Infinity Statue</title>
+<style>
+  :root { --sky-top:#c9d6e6; --sky-mid:#eef2f7; --sky-low:#dfe6ee; --ink:#2b3a4d; }
+  html,body { margin:0; height:100%; overflow:hidden; font-family: system-ui, sans-serif;
+    background: #fbfcfd; }
+  canvas { display:block; }
+  #ui { position:fixed; left:16px; bottom:16px; display:flex; gap:8px; flex-wrap:wrap; }
+  button { font:600 13px system-ui; color:var(--ink); background:rgba(255,255,255,.75); border:1px solid rgba(43,58,77,.2);
+    border-radius:8px; padding:8px 12px; cursor:pointer; backdrop-filter: blur(6px); }
+  button[aria-pressed=true] { background:#01a79f; color:#fff; border-color:#01a79f; }
+  button:hover:not([aria-pressed=true]) { background:#fff; }
+</style>
+</head>
+<body>
+<div id="ui">
+  <button id="flow">Pause</button>
+</div>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+
+// ---- Scene layout ----
+const GROUND_Y = -3.4;     // floor height
+const LOGO_W = 14;         // logo width lying on the floor (height follows the logo's proportions)
+const LOGO_D = 0.35;       // how far the logo stands proud of the floor
+
+
+
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.9;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+// Top-down view: camera high in the room looking straight down at the logo on the floor,
+// through the rings of teal panels, with a wide lens
+const CAM_HEIGHT = 18;      // camera height above the floor
+const WIDE_HFOV = 100;      // horizontal field of view in degrees (wide angle)
+const TARGET = new THREE.Vector3(0, GROUND_Y, 0);
+const camera = new THREE.PerspectiveCamera(70, innerWidth/innerHeight, 0.05, 200);
+camera.position.set(0, GROUND_Y + CAM_HEIGHT, 0.01); // tiny offset so "up" on screen is the logo's top
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.target.copy(TARGET);
+controls.minDistance = 4; controls.maxDistance = 24; // stay inside the room
+controls.maxPolarAngle = Math.PI * 0.8; // allow a steep upward look from near the floor
+controls.minPolarAngle = 0; // allow looking straight down
+
+// Lights: warm sun from upper-left, cool fill
+// Light pours in from the skylight above
+const sun = new THREE.DirectionalLight(0xffffff, 3.2);
+sun.position.set(-14, 30, 10);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+sun.shadow.bias = -0.0004;
+Object.assign(sun.shadow.camera, { left:-30, right:30, top:30, bottom:-30, near: 1, far: 80 });
+scene.add(sun);
+const hemi = new THREE.HemisphereLight(0xffffff, 0xaab2bf, 0.55);
+scene.add(hemi);
+
+const sculpture = new THREE.Group();
+scene.add(sculpture);
+
+// ---- Zain logo lying flat on the floor ----
+
+const statue = new THREE.Group();
+const statueMat = new THREE.MeshPhysicalMaterial({
+  color: 0x01a79f, metalness: 0.1, roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.2, envMapIntensity: 0.4
+});
+// Matte, deeper version for the flat logo: it faces the skylight head-on, so this renders as brand teal (#01A79F)
+const logoMat = statueMat.clone();
+logoMat.color.set(0x006f69); logoMat.clearcoat = 0; logoMat.roughness = 0.65; logoMat.envMapIntensity = 0.15;
+new SVGLoader().load('zain-logo.svg', data => {
+  const shapes = data.paths.flatMap(p => SVGLoader.createShapes(p));
+  // Measure first so the extrusion depth comes out at LOGO_D in scene units
+  const b2 = new THREE.Box2();
+  for (const sh of shapes) for (const pt of sh.getPoints()) b2.expandByPoint(pt);
+  const k = LOGO_W / (b2.max.x - b2.min.x);
+  const inner = new THREE.Group();
+  for (const sh of shapes) {
+    const g = new THREE.ExtrudeGeometry(sh, { depth: LOGO_D / k, bevelEnabled: true,
+      bevelThickness: 0.03 / k, bevelSize: 0.015 / k, bevelSegments: 2, curveSegments: 6 });
+    const mesh = new THREE.Mesh(g, logoMat);
+    mesh.castShadow = mesh.receiveShadow = true;
+    inner.add(mesh);
+  }
+  const box = new THREE.Box3().setFromObject(inner), c = box.getCenter(new THREE.Vector3());
+  inner.position.set(-c.x, -c.y, -c.z);
+  const holder = new THREE.Group();
+  holder.add(inner);
+  holder.scale.set(k, -k, -k); // flip SVG y-down (a 180° turn about X, so no mirroring)
+  statue.add(holder);
+});
+statue.rotation.x = -Math.PI/2;           // lie flat, face up, top of the logo pointing away from the default camera
+statue.position.y = GROUND_Y + LOGO_D/2;  // resting on the floor
+sculpture.add(statue);
+
+
+// ---- Room: white curved hall with sliding ledges and an oval skylight ----
+const ROOM_R = 26;          // wall radius at floor level
+const whiteMat = new THREE.MeshStandardMaterial({ color: 0xfafbfc, roughness: 0.7, metalness: 0 });
+const wallMat  = new THREE.MeshStandardMaterial({ color: 0xd9dde3, roughness: 0.9, metalness: 0, side: THREE.BackSide });
+
+// Floor
+const floor = new THREE.Mesh(new THREE.CircleGeometry(ROOM_R + 1, 128), whiteMat);
+floor.rotation.x = -Math.PI/2; floor.position.y = GROUND_Y; floor.receiveShadow = true;
+scene.add(floor);
+const ground = floor; // (shadow receiver)
+
+// Wall: a lathe that rises straight, then curves inward to the skylight rim
+const PROFILE = [[ROOM_R, 0], [ROOM_R, 6], [ROOM_R - 0.8, 11], [ROOM_R - 3, 16], [ROOM_R - 7, 20], [ROOM_R - 12, 22.5]];
+function wallRadiusAt(h) { // h = height above the floor
+  for (let i = 1; i < PROFILE.length; i++) {
+    const [r0, y0] = PROFILE[i-1], [r1, y1] = PROFILE[i];
+    if (h <= y1) return r0 + (r1 - r0) * (h - y0) / (y1 - y0);
+  }
+  return PROFILE[PROFILE.length-1][0];
+}
+const lathePts = [];
+for (let h = 0; h <= 22.5; h += 0.25) lathePts.push(new THREE.Vector2(wallRadiusAt(h), GROUND_Y + h));
+const wall = new THREE.Mesh(new THREE.LatheGeometry(lathePts, 160), wallMat);
+wall.receiveShadow = true;
+scene.add(wall);
+
+// Ledges: thin curved bands sticking out of the wall, each an arc that slides around the room
+function arcBand(rOuter, depth, thick, arc) {
+  const sh = new THREE.Shape();
+  sh.absarc(0, 0, rOuter, 0, arc, false);
+  sh.absarc(0, 0, rOuter - depth, arc, 0, true);
+  const g = new THREE.ExtrudeGeometry(sh, { depth: thick, bevelEnabled: false, curveSegments: 96 });
+  g.rotateX(Math.PI/2); // lie flat (XZ plane), thickness hangs downward
+  return g;
+}
+const ledgeMat = statueMat.clone(); // wall panels in the logo's teal
+const rand = (() => { let x = 7; return () => (x = (x * 16807) % 2147483647) / 2147483647; })(); // fixed seed
+const ledges = [];
+for (let h = 0.9; h < 21.5; h += 0.75 + rand() * 0.55) {
+  const rWall = wallRadiusAt(h);
+  const pieces = 1 + Math.floor(rand() * 3);
+  let a = rand() * Math.PI * 2;
+  for (let k = 0; k < pieces; k++) {
+    const arc = 0.6 + rand() * 1.6;
+    const depth = 3 + rand() * 4;
+    const ledge = new THREE.Mesh(arcBand(rWall - 0.05, depth, 0.35, arc), ledgeMat);
+    ledge.castShadow = ledge.receiveShadow = true;
+    const holder = new THREE.Group();
+    holder.add(ledge);
+    holder.position.y = GROUND_Y + h;
+    holder.rotation.y = a;
+    holder.rotation.z = (rand() - 0.5) * 0.05; // slight lean so the lines sweep, not stack
+    holder.userData.speed = (rand() < 0.5 ? -1 : 1) * (0.015 + rand() * 0.05);
+    scene.add(holder); ledges.push(holder);
+    a += arc + 0.4 + rand() * 1.2;
+  }
+}
+// Curved low steps sweeping across the floor
+for (const [r, depth, h, arc, a0, spd] of [[16, 2.2, 0.35, 2.6, 0.4, 0.02], [19.5, 2.6, 0.7, 2.2, 2.4, -0.015], [12.5, 1.4, 0.18, 1.8, 4.2, 0.025]]) {
+  const step = new THREE.Mesh(arcBand(r, depth, h, arc), whiteMat);
+  step.castShadow = step.receiveShadow = true;
+  const holder = new THREE.Group();
+  holder.add(step);
+  holder.position.y = GROUND_Y + h;
+  holder.rotation.y = a0;
+  holder.userData.speed = spd;
+  scene.add(holder); ledges.push(holder);
+}
+
+// ---- Extra lights to play with ----
+// Spotlight on the statue
+const spot = new THREE.SpotLight(0xffffff, 0, 40, THREE.MathUtils.degToRad(22), 0.5, 1.2);
+spot.position.set(4, 12, 9);
+spot.target.position.set(0, GROUND_Y + 2, 0);
+spot.castShadow = true;
+spot.shadow.mapSize.set(1024, 1024);
+scene.add(spot, spot.target);
+
+// Uplights washing the wall from the floor
+const UPLIGHTS = 10;
+const uplights = [];
+for (let i = 0; i < UPLIGHTS; i++) {
+  const a = i / UPLIGHTS * Math.PI * 2;
+  const l = new THREE.SpotLight(0x01a79f, 0, 30, THREE.MathUtils.degToRad(28), 0.8, 1.5);
+  l.position.set(Math.cos(a) * (ROOM_R - 2.5), GROUND_Y + 0.2, Math.sin(a) * (ROOM_R - 2.5));
+  l.target.position.set(Math.cos(a) * ROOM_R, GROUND_Y + 9, Math.sin(a) * ROOM_R);
+  scene.add(l, l.target); uplights.push(l);
+}
+
+// ---- Light controls ----
+const L = {
+  exposure: 0.9, envLight: 1,
+  skyOn: true, skyIntensity: 3.2, skyColor: '#ffffff', skyAzimuth: 145, skyElevation: 62, shadows: true,
+  ambient: 0.55, ambientSky: '#ffffff', ambientGround: '#aab2bf',
+  spotOn: false, spotIntensity: 300, spotColor: '#ffffff', spotAngle: 22, spotSoftness: 0.5,
+  upOn: false, upIntensity: 200, upColor: '#01a79f',
+  statueGlow: 0, statueGlowColor: '#01a79f',
+};
+const PRESETS = {
+  'Daylight':      { exposure: 0.9,  envLight: 1,  skyOn: true,  skyIntensity: 3.2, skyColor: '#ffffff', skyAzimuth: 145, skyElevation: 62, ambient: 0.55, ambientSky: '#ffffff', ambientGround: '#aab2bf', spotOn: false, upOn: false, statueGlow: 0 },
+  'Golden hour':   { exposure: 1.1,  envLight: 0.3, skyOn: true,  skyIntensity: 6, skyColor: '#ffb460', skyAzimuth: 200, skyElevation: 30, ambient: 0.7, ambientSky: '#ffd29a', ambientGround: '#7a5f6a', spotOn: false, upOn: false, statueGlow: 0 },
+  'Gallery night': { exposure: 1.0,  envLight: 0.05, skyOn: false, ambient: 0.08, ambientSky: '#9fb4d8', ambientGround: '#20242c', spotOn: true, spotIntensity: 450, spotColor: '#fff4e0', spotAngle: 18, spotSoftness: 0.4, upOn: true, upIntensity: 160, upColor: '#ffffff', statueGlow: 0 },
+  'Zain teal':     { exposure: 1.0,  envLight: 0.2, skyOn: true,  skyIntensity: 0.8, skyColor: '#e8fbff', skyAzimuth: 145, skyElevation: 70, ambient: 0.15, ambientSky: '#c9f2ef', ambientGround: '#1d2b33', spotOn: true, spotIntensity: 250, spotColor: '#ffffff', spotAngle: 24, spotSoftness: 0.6, upOn: true, upIntensity: 260, upColor: '#01a79f', statueGlow: 0.6, statueGlowColor: '#01a79f' },
+};
+
+function applyLights() {
+  renderer.toneMappingExposure = L.exposure;
+  scene.environmentIntensity = L.envLight;
+  sun.visible = L.skyOn;
+  sun.intensity = L.skyIntensity;
+  sun.color.set(L.skyColor);
+  const az = THREE.MathUtils.degToRad(L.skyAzimuth), el = THREE.MathUtils.degToRad(L.skyElevation);
+  sun.position.set(Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az)).multiplyScalar(35);
+  sun.castShadow = spot.castShadow = L.shadows;
+  hemi.intensity = L.ambient;
+  hemi.color.set(L.ambientSky); hemi.groundColor.set(L.ambientGround);
+  spot.visible = L.spotOn;
+  spot.intensity = L.spotIntensity; spot.color.set(L.spotColor);
+  spot.angle = THREE.MathUtils.degToRad(L.spotAngle); spot.penumbra = L.spotSoftness;
+  for (const u of uplights) { u.visible = L.upOn; u.intensity = L.upIntensity; u.color.set(L.upColor); }
+  logoMat.emissive.set(L.statueGlowColor); logoMat.emissiveIntensity = L.statueGlow;
+}
+
+const ui = document.getElementById('ui');
+Object.keys(PRESETS).forEach((name, i) => {
+  const b = document.createElement('button'); b.textContent = name; b.setAttribute('aria-pressed', i === 0);
+  b.onclick = () => { Object.assign(L, PRESETS[name]); applyLights(); ui.querySelectorAll('[aria-pressed]').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+  ui.insertBefore(b, ui.firstChild ? document.getElementById('flow') : null);
+});
+applyLights();
+
+// ---- UI ----
+let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!playing) document.getElementById('flow').textContent = 'Play';
+document.getElementById('flow').onclick = e => {
+  playing = !playing; e.target.textContent = playing ? 'Pause' : 'Play';
+};
+
+// Same wide horizontal view on any window shape
+function fit() {
+  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  const vfov = 2*Math.atan(Math.tan(THREE.MathUtils.degToRad(WIDE_HFOV)/2) / camera.aspect);
+  camera.fov = THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(vfov), 60, 115);
+  camera.updateProjectionMatrix();
+}
+fit();
+addEventListener('resize', fit);
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = clock.getDelta();
+  if (playing) {
+    for (const l of ledges) l.rotation.y += l.userData.speed * dt; // wall panels slide around the room
+  }
+  controls.update();
+  if (camera.position.y < GROUND_Y + 0.3) camera.position.y = GROUND_Y + 0.3; // never dip under the floor
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

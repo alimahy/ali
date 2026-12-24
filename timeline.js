@@ -58,9 +58,9 @@ window.ERAS = [
             "Directed and produced 8+ photo and video shoots: briefing crews, art-directing on set, and overseeing post-production."] },
     { kind:"job", years:"2026 – now", role:"Senior Product Designer & Technical Director", org:"Cycle Middle East",
       more:["Designed and built healthyorganicshow.com for the Healthy & Organic Show 2027, an international food exhibition in Cairo: a bilingual (Arabic and English) site with stand booking, floor plan, and visitor and VIP registration.",
-            "Built the show's back-office system, in use by the sales team since October 2026: 600+ leads, 15 contracts issued, a 168-stand floor plan, payment tracking, QR badge scanning, and 650 automated emails.",
+            "Designed and built the show's back-office system, in use by the sales team since October 2026: 600+ leads, 15 contracts issued, a 168-stand floor plan, payment tracking, QR badge scanning, and 650 automated emails.",
             "Designed and built cycle-me.com from concept through deployment: bilingual corporate website, role-based client portals, admin CMS, and CRM integration.",
-            "Built Cycle's internal sales portal: 5,700+ companies across 120+ exhibitions, a sales CRM, and 20 users.",
+            "Designed and built Cycle's internal sales portal: 5,700+ companies across 120+ exhibitions, a sales CRM, and 20 users.",
             "Own all brand and graphic-design output across marketing channels and sales collateral, and built the presentation and pitch system the sales team runs on."],
       stack:"Node.js · Express · MariaDB · PHP · MySQL",
       side:[["Nexora","freelance · 2026"],["X File Pharma","freelance · 2026"]] },
@@ -75,10 +75,12 @@ window.ERAS = [
 window.ME = {
   name:"Ali Mahmoud Youssef",
   title:"Senior Product Designer & Art Director",
-  fields:"UX/UI, brand, Arabic & RTL",
+  fields:"UX/UI, internal tools and enterprise UX, brand, Arabic & RTL",
   /* first screen: where I work now and before, and what I am open to */
   now:"Now at Cycle Middle East. Before: Takamol Advanced, Damora & iBuild.",
-  orgs:["Cycle Middle East","Takamol Advanced","Damora & iBuild","Zawaya","Centro Real Estate","Zain Exhibitions"],
+  /* logo strip under the first screen: [name, file in media/logos, width / height] */
+  logos:[{label:"Companies I have worked with",logos:[["Cycle Middle East","cycle.svg",3.26],["Takamol Advanced Company","takamol.svg",3.93],["Damora Developments","damora.svg",2.58],["iBuild Developments","ibuild.png",1.23],["Zawaya Real Estate","zawaya.svg",3.65],["Centro Real Estate","centro.svg",1.99],["Zain Exhibitions","zain.svg",1.45],["Optimus Institute","optimus-institute.svg",0.77]]},
+    {label:"Brands I have built",logos:[["Nexora","nexora.svg",3.17],["Velvet","velvet.svg",2.3],["Domeska","domeska.svg",1.34],["Tascai","tascai.svg",1.54],["Elephant House","elephant-house.svg",0.82],["Softs","softs.svg",2.75],["Anas Stones","anas-stones.svg",0.72],["Mikel Design","mikel-design.svg",4.43],["GreenVet","greenvet.svg",1.02],["Adams Contracting","adams.svg",0.52],["Reina","reina.svg",2.81],["Ajira Real Estate","ajira.svg",2.48],["أحمد محفوظ","ahmed-mahfouz.svg",2.31],["Brand Home","brand-home.svg",1.16],["Aurelia","aurelia.svg",2.35],["قصر السلطان","qasr-el-sultan.svg",1.63],["Ingenious","ingenious.svg",6.9],["Chiara","chiara.svg",2.87],["Laena","laena.svg",2.6],["PB","pb.svg",0.94],["Upping","upping.svg",1.47]]}],
   open:"Open to full-time roles and freelance projects",
   where:"Remote, or hybrid in Cairo · Cairo time, GMT+2",
   /* projects shown on the home page, in this order (ids from projects.js; ones not published are skipped) */
@@ -89,13 +91,14 @@ window.ME = {
   cv:"cv/Ali-Mahmoud-Youssef_CV.pdf",
   photo:"hero/standing-crop.webp",   /* About picture: hero/standing.png (your cut-out) cropped to the figure */
   links:[["Behance","https://behance.net/alimahmoudy"],["LinkedIn","https://linkedin.com/in/alimahy"],["Vimeo","https://vimeo.com/alimahy"],["GitHub","https://github.com/alimahy"]],
-  profile:"Senior product and brand designer, designing since 2018 and writing code since 2014, with a Computer Science degree behind it. I also build what I design. At Cycle Middle East I designed and built two live bilingual platforms and the back-office system for an international exhibition's sales, with 600+ leads and 15 contracts through it so far. Before that I owned brand guidelines and directed shoots as Art Director at Damora & iBuild, and led UI/UX and the design system for two Saudi real-estate platforms at Takamol Advanced. Arabic is native, so right-to-left is design work, not a flip.",
+  profile:"Senior product and brand designer, designing since 2018 and writing code since 2014, with a Computer Science degree behind it. I also build what I design. At Cycle Middle East I designed and built two live bilingual platforms, an internal sales CRM with 20 users, and the back-office system for an international exhibition's sales, with 600+ leads and 15 contracts through it so far. Before that I owned brand guidelines and directed shoots as Art Director at Damora & iBuild, and led UI/UX and the design system for two Saudi real-estate platforms at Takamol Advanced. Arabic is native, so right-to-left is design work, not a flip.",
   strengths:[
     ["UX, UI & Arabic / RTL","User research, prototyping, usability testing, product screens in Arabic and English, right-to-left adaptation, Arabic typography"],
     ["Design systems","Component libraries, design tokens, documentation, multi-product consistency"],
     ["Web & app development","JavaScript, Node.js, Next.js, PHP, SQL. Shipped production websites, an exhibition sales platform, and desktop and Android apps"],
     ["Brand & visual","Brand identity systems, brand guidelines, art direction, presentations, motion graphics"],
-    ["AI & automation","Prompting, agent and workflow design, automation of design and delivery processes"]
+    ["AI & automation","Prompting, agent and workflow design, automation of design and delivery processes"],
+    ["Internal tools & enterprise UX","Sales CRMs, back offices, role-based portals and admin systems, designed and built for the teams that use them"]
   ],
   tools:[
     ["Product & UI","Figma, Adobe XD, Sketch"],

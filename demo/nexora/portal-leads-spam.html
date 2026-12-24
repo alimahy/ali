@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<script src="demo.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Leads · Nexora CRM</title>
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/app.css">
+
+</head>
+<body data-sample class="crm">
+<a class="skip" href="#crm-main">Skip to content</a>
+<div class="crm-shell">
+ <aside class="crm-side">
+  <a class="crm-brand" href="portal.html"><img src="assets/img/logo.png" alt="Nexora"><span>CRM</span></a>
+  <nav class="crm-nav" aria-label="CRM">
+       <a href="portal.html">Dashboard <b class="badge">3</b></a>
+       <a href="portal-leads.html" aria-current="page">Leads <b class="badge">9</b></a>
+       <a href="portal-pipeline.html">Pipeline</a>
+       <a href="portal-new.html">+ New lead</a>
+       <a href="portal-signature.html">Email signature</a>
+       <a href="portal-users.html">Users</a>
+     </nav>
+  <div class="crm-me">
+   <span>Omar Haddad<small>Admin (CRM + users)</small></span>
+   <a href="index.html">View site ↗</a>
+   <a href="portal-account.html">My account</a>
+   <form method="post"><button class="linklike" type="submit">Sign out</button></form>
+  </div>
+ </aside>
+ <main class="crm-main" id="crm-main">
+<header class="crm-head">
+ <div><p class="eyebrow">CRM</p><h1 class="h-md">Leads <small class="muted">2</small></h1></div>
+ <div class="head-actions">
+  <a class="btn btn-ghost" href="#off">Export CSV</a>
+  <a class="btn btn-primary" href="portal-new.html">+ New lead</a>
+ </div>
+</header>
+
+<form class="filters" method="get">
+ <input type="search" name="q" value="" placeholder="Search name, phone, email, area, message" aria-label="Search">
+ <select name="stage" aria-label="Stage"><option value="">All stages</option><option value="open">Open (not won/lost/spam)</option><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam" selected>Spam (filtered)</option></select>
+ <select name="intent" aria-label="Looking to"><option value="">Any intent</option><option value="buy">Buy (ready)</option><option value="off_plan">Buy (off-plan)</option><option value="invest">Invest</option><option value="sell">Sell</option><option value="rent">Rent (tenant)</option><option value="let">Let out (landlord)</option><option value="commercial">Commercial space</option><option value="land">Land / plot</option><option value="management">Property management</option><option value="other">Other</option></select>
+ <select name="source" aria-label="Source"><option value="">Any source</option><option value="website">Website form</option><option value="whatsapp">WhatsApp</option><option value="phone">Phone call</option><option value="walk_in">Walk-in</option><option value="referral">Referral</option><option value="portal">Property portal</option><option value="social">Social media</option><option value="other">Other</option></select>
+ <select name="owner" aria-label="Owner">
+  <option value="">Anyone</option>
+  <option value="me">Mine</option>
+  <option value="none">Unassigned</option>
+     <option value="4">Khalid Mansour</option>
+     <option value="2">Lina Farouk</option>
+     <option value="1">Omar Haddad</option>
+     <option value="3">Sara Nasser</option>
+   </select>
+ <select name="sort" aria-label="Sort">
+  <option value="updated" selected>Recently updated</option><option value="created">Newest</option><option value="followup">Follow-up date</option><option value="name">Name</option><option value="budget">Budget</option> </select>
+ <button class="btn btn-ghost" type="submit">Filter</button>
+ <a class="linklike" href="portal-leads.html">Clear</a></form>
+
+<div class="table-wrap">
+<table class="data">
+ <thead><tr><th>Name</th><th>Stage</th><th>Looking to</th><th>Type / area</th><th>Budget</th><th>Owner</th><th>Follow-up</th><th>Updated</th></tr></thead>
+ <tbody>
+   <tr>
+   <td data-label="Name"><a class="row-link" href="portal-lead-23.html">Vikram Nasser</a><small class="muted">+971 50 000 0023</small></td>
+   <td data-label="Stage"><span class="pill pill-spam">Spam (filtered)</span></td>
+   <td data-label="Looking to">Other</td>
+   <td data-label="Type / area"></td>
+   <td data-label="Budget"></td>
+   <td data-label="Owner">—</td>
+   <td data-label="Follow-up" class=""></td>
+   <td data-label="Updated">24 Dec 2026</td>
+  </tr>
+   <tr>
+   <td data-label="Name"><a class="row-link" href="portal-lead-4.html">Huda Hughes</a><small class="muted">+971 50 000 0004</small></td>
+   <td data-label="Stage"><span class="pill pill-spam">Spam (filtered)</span></td>
+   <td data-label="Looking to">Other</td>
+   <td data-label="Type / area"></td>
+   <td data-label="Budget"></td>
+   <td data-label="Owner">—</td>
+   <td data-label="Follow-up" class=""></td>
+   <td data-label="Updated">23 Dec 2026</td>
+  </tr>
+  </tbody>
+</table>
+</div>
+
+ </main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

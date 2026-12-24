@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#16321f">
+<meta name="robots" content="noindex">
+<title>Walk Hall 3 · Healthy &amp; Organic Show 2027</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Cairo;src:url(assets/fonts/cairo-latin-v31.woff2) format("woff2");font-weight:200 1000;unicode-range:U+0000-024F,U+2000-22FF}
+@font-face{font-family:Cairo;src:url(assets/fonts/cairo-arabic-v31.woff2) format("woff2");font-weight:200 1000;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#13261a;color:#fff;font:500 16px/1.45 Cairo,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
+button{font:inherit;font-weight:700;color:inherit;border:0;border-radius:10px;cursor:pointer;min-height:48px;padding:0 20px;background:#ffffff1f}
+button:hover{background:#ffffff36}
+button:focus-visible{outline:3px solid #f69322;outline-offset:2px}
+.go{background:#f69322;color:#1b1206}
+.go:hover{background:#ffa53d}
+.screen{position:fixed;inset:0;overflow:auto;padding:max(24px,env(safe-area-inset-top)) max(clamp(20px,6vw,88px),env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(clamp(20px,6vw,88px),env(safe-area-inset-left))}
+.screen h1{font-size:clamp(28px,4.6vw,52px);line-height:1.12;font-weight:800;max-width:15ch}
+.screen h2{font-size:clamp(24px,3.2vw,36px);font-weight:800;margin-bottom:14px}
+.screen p{max-width:52ch;color:#e4ebe2}
+#splash{display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;background:#16321f}
+#splash img{width:min(440px,70vw);animation:in .9s cubic-bezier(.2,.8,.2,1) both}
+#splash p{font-weight:600;animation:in .9s .25s cubic-bezier(.2,.8,.2,1) both}
+#splash small{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));inset-inline:0;color:#b9cbb9}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+#loading{display:grid;align-content:end;background:linear-gradient(to top,#0d1c12 8%,#0d1c12b0 45%,#0d1c1230),#13261a url(assets/cover.webp) center/cover}
+#loading .logo{width:min(240px,48vw);margin-bottom:26px}
+.load{display:flex;justify-content:space-between;gap:16px;max-width:560px;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+#bar{max-width:560px;height:8px;border-radius:4px;background:#ffffff2e;overflow:hidden;margin:10px 0 14px}
+#bar i{display:block;height:100%;width:0;background:#f69322;transition:width .25s}
+#tip{min-height:3em}
+#menu,#how,#settings,#phone,#end{display:flex;flex-direction:column;justify-content:safe center;align-items:flex-start;background:linear-gradient(to right,#0d1c12f0 12%,#0d1c12b8 42%,#0d1c1200 78%)}
+[dir=rtl] :is(#menu,#how,#settings,#phone,#end){background:linear-gradient(to left,#0d1c12f0 12%,#0d1c12b8 42%,#0d1c1200 78%)}
+#how,#settings,#phone{background:#0d1c12e6!important}
+#menu .logo{width:min(190px,40vw);margin-bottom:22px}
+#menu p{margin:10px 0 22px}
+.list{display:grid;gap:8px;width:min(320px,100%)}
+.list button{text-align:start;font-size:18px}
+#how ul{padding-inline-start:20px;margin-bottom:16px;max-width:56ch;display:grid;gap:7px;color:#e4ebe2}
+#how button,#phone button,#settings>button{margin-top:18px}
+.opt{display:grid;gap:7px;margin-bottom:16px}
+.opt span{font-weight:700}
+.opt div{display:flex;flex-wrap:wrap;gap:8px}
+.opt [aria-pressed=true]{background:#f69322;color:#1b1206}
+#qr{width:min(260px,60vw);margin:18px 0 10px;border-radius:12px;overflow:hidden;background:#fff}
+#qr svg{display:block;width:100%;height:auto}
+#url{direction:ltr;font-weight:700;user-select:text;-webkit-user-select:text}
+#end p{margin:12px 0 20px;font-size:20px}
+@media (max-height:480px){#menu .logo{display:none}#menu p{margin:6px 0 12px;font-size:14px}.list{grid-template-columns:1fr 1fr;width:min(560px,100%)}.list button{min-height:44px;font-size:16px}#loading .logo{width:170px;margin-bottom:14px}}
+@media (orientation:portrait){#menu,[dir=rtl] #menu,#end,[dir=rtl] #end{justify-content:flex-end;background:linear-gradient(to top,#0d1c12f5 40%,#0d1c12a0 66%,#0d1c1210)}.list{width:100%}}
+@media (prefers-reduced-motion:reduce){#splash img,#splash p{animation:none}}
+#hud{position:fixed;inset:0;pointer-events:none}
+#task{position:absolute;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#0d1c12d9;border-radius:10px;padding:9px 18px;font-weight:700;text-align:center;max-width:min(560px,60vw)}
+#pass{position:absolute;bottom:18px;left:18px;display:grid;gap:4px;background:#0d1c12d9;border-radius:12px;padding:12px 14px;font-size:14px}
+#pass div{display:flex;align-items:center;gap:9px}
+#pass b{width:13px;height:13px;border-radius:50%;flex:none}
+#pass span{min-width:96px}
+#pass em{font-style:normal;font-variant-numeric:tabular-nums;margin-inline-start:auto}
+#pass .ok{opacity:.62}
+#map{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-end:max(14px,env(safe-area-inset-right));width:158px;border-radius:12px;background:#0d1c12d9}
+#tools{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-start:max(14px,env(safe-area-inset-left));display:flex;gap:8px;pointer-events:auto}
+#tools button{background:#0d1c12d9;min-height:42px;padding:0 14px;font-size:14px}
+#clock{position:absolute;bottom:18px;right:18px;background:#0d1c12d9;border-radius:10px;padding:6px 14px;font-weight:700;font-variant-numeric:tabular-nums}
+#stick{position:absolute;left:26px;bottom:26px;width:122px;height:122px;border-radius:50%;background:#ffffff26;display:none}
+#stick i{position:absolute;left:36px;top:36px;width:50px;height:50px;border-radius:50%;background:#ffffffc2}
+.touch #stick{display:block}
+.touch #pass{bottom:auto;top:calc(max(14px,env(safe-area-inset-top)) + 50px);left:auto;inset-inline-start:max(14px,env(safe-area-inset-left));padding:7px 10px;font-size:12px;gap:1px}
+.touch #pass span{min-width:78px}.touch #map{width:88px}
+[hidden]{display:none!important}
+@media (max-width:700px){#map{width:92px}#task{top:calc(max(14px,env(safe-area-inset-top)) + 192px);max-width:88vw;width:max-content;font-size:14px}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0"></canvas>
+<div id="hud" hidden>
+  <div id="tools"><button id="pause" data-t="menu"></button></div>
+  <div id="task" role="status"></div>
+  <canvas id="map" width="316" height="640"></canvas>
+  <div id="pass"></div>
+  <div id="clock">0:00</div>
+  <div id="stick"><i></i></div>
+</div>
+<section class="screen" id="splash">
+  <img src="assets/brand/hos-logo-white.svg" alt="Healthy &amp; Organic Show">
+  <p><span data-t="when"></span><br><span data-t="where"></span></p>
+  <small data-t="skip"></small>
+</section>
+<section class="screen" id="loading" hidden>
+  <img class="logo" src="assets/brand/hos-logo-white.svg" alt="Healthy &amp; Organic Show">
+  <div class="load"><span id="stage" role="status"></span><span id="pct"></span></div>
+  <div id="bar"><i></i></div>
+  <p id="tip"></p>
+</section>
+<section class="screen" id="menu" hidden>
+  <img class="logo" src="assets/brand/hos-logo-white.svg" alt="Healthy &amp; Organic Show">
+  <h1 data-t="title"></h1>
+  <p id="intro"></p>
+  <div class="list">
+    <button class="go" id="play"></button>
+    <button id="fresh" data-t="fresh" hidden></button>
+    <button id="vr" data-t="vr" hidden></button>
+    <button data-go="how" data-t="how"></button>
+    <button data-go="settings" data-t="set"></button>
+    <button id="phoneb" data-go="phone" data-t="phone" hidden></button>
+  </div>
+</section>
+<section class="screen" id="how" hidden>
+  <h2 data-t="how"></h2><ul id="howmove"></ul><ul id="howgame"></ul><p data-t="howVr"></p>
+  <button data-go="menu" data-t="back"></button>
+</section>
+<section class="screen" id="settings" hidden>
+  <h2 data-t="set"></h2>
+  <div class="opt"><span data-t="tongue"></span><div><button data-set="lang" data-v="en">English</button><button data-set="lang" data-v="ar">العربية</button></div></div>
+  <div class="opt"><span data-t="sound"></span><div><button data-set="sound" data-v="on" data-t="on"></button><button data-set="sound" data-v="off" data-t="off"></button></div></div>
+  <div class="opt"><span data-t="speed"></span><div><button data-set="speed" data-v="slow" data-t="slow"></button><button data-set="speed" data-v="mid" data-t="mid"></button><button data-set="speed" data-v="fast" data-t="fast"></button></div></div>
+  <div class="opt"><span data-t="fx"></span><div><button data-set="fx" data-v="full" data-t="full"></button><button data-set="fx" data-v="light" data-t="light"></button></div></div>
+  <button data-go="menu" data-t="back"></button>
+</section>
+<section class="screen" id="phone" hidden>
+  <h2 data-t="phone"></h2><p data-t="phoneHow"></p>
+  <div id="qr"></div><div id="url"></div>
+  <button data-go="menu" data-t="back"></button>
+</section>
+<section class="screen" id="end" hidden>
+  <h1 data-t="done"></h1><p id="result"></p>
+  <div class="list"><button class="go" id="again" data-t="again"></button><button data-go="menu" data-t="menuBack"></button></div>
+</section>
+<script src="vendor/qrcode/qrcode.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

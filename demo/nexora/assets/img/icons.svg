@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<!--
+  Nexora icon pack — 24×24 grid, 1.75 stroke, round caps and joins, no fills.
+  Every path carries pathLength="1" so the page can draw it on (stroke-dashoffset 1 → 0).
+  Use: <svg class="ico-svg"><use href="assets/img/icons.svg#i-key"/></svg>
+-->
+<defs>
+<style>path,circle,rect,line,polyline{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}</style>
+</defs>
+
+<!-- the brand gateway: three nested arches -->
+<symbol id="i-aura" viewBox="0 0 24 24"><path pathLength="1" d="M4 20V11a8 8 0 0 1 16 0v9"/><path pathLength="1" d="M7.5 20v-8.5a4.5 4.5 0 0 1 9 0V20"/><path pathLength="1" d="M11 20v-8a1 1 0 0 1 2 0v8"/></symbol>
+
+<!-- property types -->
+<symbol id="i-villa" viewBox="0 0 24 24"><path pathLength="1" d="M3 20h18"/><path pathLength="1" d="M5 20V10l7-5 7 5v10"/><path pathLength="1" d="M10 20v-4a2 2 0 0 1 4 0v4"/></symbol>
+<symbol id="i-apartment" viewBox="0 0 24 24"><path pathLength="1" d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h7A1.5 1.5 0 0 1 15 4.5V21"/><path pathLength="1" d="M15 10h3.5a1.5 1.5 0 0 1 1.5 1.5V21"/><path pathLength="1" d="M3 21h18M8.5 7h3M8.5 11h3M8.5 15h3"/></symbol>
+<symbol id="i-offplan" viewBox="0 0 24 24"><path pathLength="1" d="M6 21V4h9"/><path pathLength="1" d="M4 7l2-3 2 3"/><path pathLength="1" d="M15 4v4"/><rect pathLength="1" x="12.5" y="8" width="5" height="3" rx=".5"/><path pathLength="1" d="M3 21h18M11 21v-5h6v5"/></symbol>
+<symbol id="i-shop" viewBox="0 0 24 24"><path pathLength="1" d="M4 10v10h16V10"/><path pathLength="1" d="M3 6l1.5-3h15L21 6v1.5a2.5 2.5 0 0 1-4.5 1.5 2.5 2.5 0 0 1-4.5 0 2.5 2.5 0 0 1-4.5 0A2.5 2.5 0 0 1 3 7.5z"/><path pathLength="1" d="M10 20v-5h4v5"/></symbol>
+<symbol id="i-warehouse" viewBox="0 0 24 24"><path pathLength="1" d="M3 21V8.5L12 4l9 4.5V21"/><path pathLength="1" d="M7 21v-8h10v8M7 16h10"/></symbol>
+<symbol id="i-land" viewBox="0 0 24 24"><path pathLength="1" d="M3 17l6-3 6 3 6-3v4l-6 3-6-3-6 3z"/><path pathLength="1" d="M12 12V3l5 2.5L12 8"/></symbol>
+<symbol id="i-office" viewBox="0 0 24 24"><rect pathLength="1" x="4" y="7" width="16" height="13" rx="2"/><path pathLength="1" d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M4 12h16"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path pathLength="1" d="M4 21V6l8-3 8 3v15"/><path pathLength="1" d="M3 21h18M8 9h2M14 9h2M8 13h2M14 13h2M10 21v-4h4v4"/></symbol>
+
+<!-- services -->
+<symbol id="i-key" viewBox="0 0 24 24"><circle pathLength="1" cx="8" cy="15" r="4"/><path pathLength="1" d="M11 12l8-8M16 7l2 2M14 9l2 2"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path pathLength="1" d="M3 12V4.5A1.5 1.5 0 0 1 4.5 3H12l9 9-9 9z"/><circle pathLength="1" cx="8" cy="8" r="1.5"/></symbol>
+<symbol id="i-contract" viewBox="0 0 24 24"><path pathLength="1" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path pathLength="1" d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path pathLength="1" d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path pathLength="1" d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-handshake" viewBox="0 0 24 24"><path pathLength="1" d="M3 12l4-4 4 2 3-2 3 1 4 3"/><path pathLength="1" d="M7 8v6l4 4a1.5 1.5 0 0 0 2-2M11 18l2 2a1.5 1.5 0 0 0 2-2l-1-1M14 17l1 1a1.5 1.5 0 0 0 2-2l-3-3"/></symbol>
+<symbol id="i-invest" viewBox="0 0 24 24"><path pathLength="1" d="M3 20h18"/><path pathLength="1" d="M5 16l5-5 3 3 6-7"/><path pathLength="1" d="M15 7h4v4"/></symbol>
+
+<!-- places and people -->
+<symbol id="i-globe" viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="12" r="9"/><path pathLength="1" d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path pathLength="1" d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle pathLength="1" cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="i-road" viewBox="0 0 24 24"><path pathLength="1" d="M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v2"/></symbol>
+<symbol id="i-sea" viewBox="0 0 24 24"><path pathLength="1" d="M3 15c1.5 0 1.5-1.5 3-1.5S7.5 15 9 15s1.5-1.5 3-1.5S13.5 15 15 15s1.5-1.5 3-1.5S19.5 15 21 15M3 19c1.5 0 1.5-1.5 3-1.5S7.5 19 9 19s1.5-1.5 3-1.5 1.5 1.5 3 1.5 1.5-1.5 3-1.5S19.5 19 21 19"/><circle pathLength="1" cx="15" cy="7" r="3"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path pathLength="1" d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path pathLength="1" d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M3 21h14M8 3v3M12 3v3"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path pathLength="1" d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path pathLength="1" d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2l-3-2h-3"/></symbol>
+<symbol id="i-calm" viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="12" r="9"/><path pathLength="1" d="M8.5 14.5c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5M9 9.5h.01M15 9.5h.01"/></symbol>
+<symbol id="i-scales" viewBox="0 0 24 24"><path pathLength="1" d="M12 4v17M7 21h10M5 7h14"/><path pathLength="1" d="M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/></symbol>
+<symbol id="i-passport" viewBox="0 0 24 24"><rect pathLength="1" x="5" y="3" width="14" height="18" rx="2"/><circle pathLength="1" cx="12" cy="10" r="3"/><path pathLength="1" d="M9 16h6"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path pathLength="1" d="M3 9l9-5 9 5M4 9h16M6 9v8M10 9v8M14 9v8M18 9v8M3 20h18"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path pathLength="1" d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path pathLength="1" d="M9 8h6M9 12h6M9 16h3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path pathLength="1" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle pathLength="1" cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path pathLength="1" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo Modernism, Constructed</title>
+<meta name="description" content="Classic logos from the book Logo Modernism, redrawn step by step with compass and ruler. Watch the grid and the geometry behind each mark build itself. Free and open source.">
+<link rel="canonical" href="https://alimahy.github.io/logo-modernism/">
+<meta name="robots" content="noindex">
+<style>
+  :root { --paper:#f3f1ec; --ink:#141414; --red:#e5341f; --mute:#8a867e; --rule:#d9d5cc; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { height:100%; }
+  body { background:var(--paper); color:var(--ink); font:14px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;
+         display:grid; grid-template-columns:270px 1fr; grid-template-rows:1fr auto; }
+  button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+  button:focus-visible, input:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+
+  /* rail */
+  nav { grid-row:1 / 3; background:var(--red); color:#fff; padding:28px 22px; overflow:auto; display:flex; flex-direction:column; }
+  nav h1 { font-size:26px; line-height:.95; font-weight:700; letter-spacing:-.02em; text-transform:uppercase; }
+  nav h1 span { display:block; font-weight:400; font-size:13px; letter-spacing:.08em; margin-top:10px; }
+  nav .pg { margin-top:28px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; border-top:1px solid rgba(255,255,255,.45); padding-top:8px; }
+  nav .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+  nav .tile { aspect-ratio:1; background:#fff; padding:6px; position:relative; }
+  nav .tile[aria-current=true] { outline:3px solid var(--ink); }
+  nav .tile svg { width:100%; height:100%; display:block; }
+  nav .tile i { position:absolute; right:4px; top:4px; width:7px; height:7px; border-radius:50%; background:#c9c5bc; }
+  nav .tile i.confirmed { background:#1c9a4b; }
+  nav .gh { display:block; margin-top:10px; color:#fff; font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+  nav .rlink { display:block; margin-top:26px; color:#fff; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  nav .credit { margin-top:auto; padding-top:28px; font-size:11.5px; line-height:1.5; }
+  nav .credit b { font-weight:700; }
+
+  /* stage */
+  main { display:grid; grid-template-columns:minmax(0,1fr) 300px; min-height:0; }
+  #stageWrap { display:flex; align-items:center; justify-content:center; padding:24px; min-height:0; min-width:0; }
+  #stage { width:100%; height:100%; max-height:calc(100vh - 110px); }
+  aside { padding:30px 26px 10px 6px; overflow:auto; }
+  .folio { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); }
+  aside h2 { font-size:22px; line-height:1.1; letter-spacing:-.01em; margin:6px 0 4px; }
+  .cap { color:var(--mute); font-size:12.5px; }
+  .badge { display:inline-block; margin-top:10px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; padding:3px 7px; border:1px solid var(--mute); color:var(--mute); }
+  .badge.confirmed { border-color:#1c9a4b; color:#1c9a4b; }
+  ol { list-style:none; padding:0; margin-top:22px; border-top:1px solid var(--rule); }
+  ol li { border-bottom:1px solid var(--rule); }
+  ol button { display:grid; grid-template-columns:26px 1fr; width:100%; text-align:left; padding:7px 0; color:var(--mute); }
+  ol button .n { font-variant-numeric:tabular-nums; font-size:11px; padding-top:2px; }
+  ol li.shape .n { color:var(--ink); font-weight:700; }
+  ol li.on button { color:var(--ink); }
+  ol li.on .n { color:var(--red); }
+  ol .note { grid-column:2; font-size:12px; color:var(--mute); max-height:0; overflow:hidden; transition:max-height .3s; }
+  ol li.on .note { max-height:60vh; overflow-y:auto; padding-top:2px; }
+  .sep { font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); padding:14px 0 5px; }
+
+  /* controls */
+  footer { grid-column:2; display:flex; align-items:center; gap:14px; padding:12px 26px 16px; border-top:1px solid var(--rule); }
+  footer button { padding:6px 10px; border:1px solid var(--ink); min-width:38px; }
+  footer button[aria-pressed=true] { background:var(--ink); color:var(--paper); }
+  footer #play { background:var(--red); border-color:var(--red); color:#fff; min-width:74px; }
+  #scrub { flex:1; accent-color:var(--red); }
+  select { font:inherit; padding:5px; border:1px solid var(--ink); background:none; }
+
+  #notice { position:fixed; right:24px; bottom:78px; background:var(--ink); color:#fff; padding:10px 12px 10px 16px; display:flex; gap:14px; align-items:center; font-size:13px; z-index:5; }
+  #notice[hidden] { display:none; }
+  #notice button { background:var(--red); color:#fff; padding:5px 12px; }
+  .g { fill:none; stroke:var(--red); stroke-width:.0035; }
+  .gd { fill:var(--red); }
+  .fi { fill:var(--ink); stroke:var(--ink); } .fp { fill:var(--paper); stroke:var(--paper); }
+  nav .tile { --paper:#fff; }
+  .s { fill:none; stroke:var(--ink); stroke-linecap:round; stroke-linejoin:round; }
+
+  /* presentation mode: the drawing alone, full screen, with the current step captioned underneath */
+  #pcap { display:none; }
+  body.present { grid-template-columns:1fr; background:#fff; --paper:#fff; }
+  body.present nav, body.present aside { display:none; }
+  body.present main { grid-template-columns:1fr; grid-template-rows:1fr auto; }
+  body.present #stageWrap { padding:3vh 4vw 0; }
+  body.present #stage { max-height:calc(100vh - 190px); }
+  body.present #pcap { display:block; text-align:center; padding:10px 24px 18px; min-height:104px; }
+  body.present #pcap .k { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--red); }
+  body.present #pcap .l { font-size:28px; font-weight:700; letter-spacing:-.01em; line-height:1.15; margin-top:4px; }
+  body.present #pcap .n { font-size:15px; color:var(--mute); max-width:70ch; margin:4px auto 0; }
+  body.present footer { grid-column:1; border-top:0; opacity:.25; transition:opacity .2s; }
+  body.present footer:hover, body.present footer:focus-within { opacity:1; }
+  /* phone: the red rail becomes a strip of thumbnails across the top (scroll sideways, tap to switch; or swipe the drawing) */
+  @media (max-width:900px) {
+    html, body { overflow-x:hidden; }
+    body { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; }
+    nav, main, footer { min-width:0; }
+    body:not(.present) nav { display:block; grid-row:1; padding:10px 12px 8px; overflow:visible; }
+    nav h1 { font-size:15px; } nav h1 span { display:none; }
+    #list { display:flex; align-items:center; gap:8px; overflow-x:auto; margin-top:8px; padding-bottom:4px; -webkit-overflow-scrolling:touch; }
+    nav .pg { margin:0; padding:0 2px 0 6px; border:0; white-space:nowrap; flex:0 0 auto; font-size:10px; }
+    nav .grid { display:flex; gap:8px; margin:0; flex:0 0 auto; }
+    nav .tile { width:54px; flex:0 0 54px; padding:4px; }
+    nav .credit { margin:6px 0 0; padding:0; font-size:10px; line-height:1.35; }
+    nav .credit br { display:none; }
+    main { grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) auto; grid-row:2; }
+    aside { display:none; }
+    #stageWrap { padding:8px; } #stage { max-height:none; }
+    #pcap { display:block; text-align:center; padding:4px 14px 8px; min-height:74px; }
+    #pcap .k { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--red); }
+    #pcap .l { font-size:18px; font-weight:700; line-height:1.15; margin-top:2px; }
+    #pcap .n { font-size:12.5px; color:var(--mute); margin-top:2px; }
+    footer { grid-column:1; grid-row:3; flex-wrap:wrap; gap:8px; padding:8px 10px 12px; }
+    #scrub { order:-1; flex:1 0 100%; }
+    .markNav { display:inline-block !important; }
+  }
+  .markNav { display:none; }
+  body.present .markNav { display:inline-block; }
+
+  /* portfolio copy: all marks as a strip on top, page by page */
+  body.present { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; overflow:hidden; }
+  body.present nav { display:block; grid-row:1; background:none; color:var(--ink); padding:12px 14px 6px; overflow:visible; }
+  body.present nav > :not(#list), body.present nav .pg, body.present nav .tile i, #tPresent, #tScan { display:none !important; }
+  body.present #list { display:flex; gap:22px; margin:0; padding:3px; overflow-x:auto; scrollbar-width:thin; }
+  body.present nav .grid { display:flex; gap:8px; margin:0; flex:0 0 auto; width:max-content; }
+  body.present nav .tile { width:50px; flex:0 0 50px; padding:6px; border:1px solid var(--rule); }
+  body.present nav .tile[aria-current=true] { outline:2px solid var(--red); }
+  body.present main { grid-row:2; min-height:0; } body.present #stageWrap { min-height:0; padding:1.5vh 4vw 0; }
+  body.present #stage { max-height:calc(100vh - 262px); }
+  body.present footer { grid-row:3; opacity:1; border-top:1px solid var(--rule); }
+  @media (max-width:900px) { body.present #stage { max-height:none; } body.present #pcap { min-height:92px; padding:6px 14px 8px; } body.present #pcap .l { font-size:20px; } body.present #pcap .n { font-size:12.5px; } }
+</style>
+</head>
+<body class="present">
+<nav>
+  <h1>Logo Modernism<span>Constructed with lines &amp; math</span></h1>
+  <a class="gh" href="https://github.com/alimahy/logo-modernism">Source &amp; download on GitHub →</a>
+  <div id="list"></div>
+  <a class="rlink" href="research.html">Research notebook →</a>
+  <p class="credit">A tribute to <b>Logo Modernism</b> by <b>Jens Müller</b>, edited by Julius Wiedemann, with an essay by R. Roger Remington (TASCHEN, 2015) — the book that taught generations of designers how to see a mark.<br><br>Every mark belongs to its owner and its original designer. Redrawn here from geometry, for study.</p>
+</nav>
+<main>
+  <div id="stageWrap"><svg id="stage" viewBox="-1.22 -1.22 2.44 2.44" role="img" aria-label="Construction drawing">
+    <image id="scan" preserveAspectRatio="none" opacity="0"/>
+    <g id="gGrid"></g><g id="gShape"></g>
+  </svg></div>
+  <div id="pcap" aria-live="polite"><div class="k"></div><div class="l"></div><div class="n"></div></div>
+  <aside>
+    <div class="folio" id="folio"></div>
+    <h2 id="name"></h2>
+    <div class="cap" id="cap"></div>
+    <span class="badge" id="badge"></span>
+    <ol id="steps"></ol>
+  </aside>
+</main>
+<div id="notice" role="status" hidden><span></span><button>View</button></div>
+<footer>
+  <button id="play" title="Space">Play</button>
+  <button id="prev" title="Previous step (←)" aria-label="Previous step">←</button>
+  <button id="next" title="Next step (→)" aria-label="Next step">→</button>
+  <button id="prevMark" class="markNav" title="Previous drawing (↑)" aria-label="Previous drawing">◀ mark</button>
+  <button id="nextMark" class="markNav" title="Next drawing (↓)" aria-label="Next drawing">mark ▶</button>
+  <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Timeline">
+  <select id="speed" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  <button id="tGrid" aria-pressed="true" title="G">Grid</button>
+  <button id="tScan" aria-pressed="false" title="S — the book scan underneath">Scan</button>
+  <button id="tPresent" aria-pressed="false" title="P — presentation mode">Present</button>
+</footer>
+
+<script src="shapes/shapes.js"></script>
+<script>
+const NS = 'http://www.w3.org/2000/svg', $ = id => document.getElementById(id);
+const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const rad = d => d * Math.PI / 180;
+
+function itemNode(it, cls, sw, col) {
+  let n;
+  if (it.t === 'circle') {       // drawn as a path so it can be "drawn" from 12 o'clock
+    const [x, y] = it.c, r = it.r;
+    n = el('path', { d: `M${x} ${y - r}A${r} ${r} 0 1 1 ${x} ${y + r}A${r} ${r} 0 1 1 ${x} ${y - r}Z` });
+  } else if (it.t === 'line') n = el('path', { d: `M${it.a[0]} ${it.a[1]}L${it.b[0]} ${it.b[1]}` });
+  else if (it.t === 'arc') {
+    const p = a => [it.c[0] + it.r * Math.cos(rad(a)), it.c[1] + it.r * Math.sin(rad(a))], A = p(it.a0), B = p(it.a1);
+    n = el('path', { d: `M${A[0]} ${A[1]}A${it.r} ${it.r} 0 ${it.a1 - it.a0 > 180 ? 1 : 0} 1 ${B[0]} ${B[1]}` });
+  } else if (it.t === 'poly') { n = el('path', { d: 'M' + it.pts.map(p => p.join(' ')).join('L') + 'Z' });
+  } else if (it.t === 'path') {  // continuous chain of lines/arcs: one stroke, joints can never gap
+    const ap = (g, a) => [g.c[0] + g.r * Math.cos(rad(a)), g.c[1] + g.r * Math.sin(rad(a))];
+    const s0 = it.segs[0], st = s0.t === 'line' ? s0.a : ap(s0, s0.a0);
+    let d = `M${st[0]} ${st[1]}`;
+    for (const g of it.segs) {
+      if (g.t === 'line') d += `L${g.b[0]} ${g.b[1]}`;
+      else { const B = ap(g, g.a1); d += `A${g.r} ${g.r} 0 ${Math.abs(g.a1 - g.a0) > 180 ? 1 : 0} ${g.ccw ? 0 : 1} ${B[0]} ${B[1]}`; }   // ccw arcs run a0 -> a1 with a1 < a0
+    }
+    n = el('path', { d: d + (it.closed ? 'Z' : '') });
+  } else if (it.t === 'dot') { n = el('circle', { cx: it.c[0], cy: it.c[1], r: 0.012, class: 'gd' }); n._dot = true; return n; }
+  if (it.fill) { cls = it.fill === 'ink' ? 'fi' : 'fp'; n._fill = true; }
+  n.setAttribute('class', cls); n.setAttribute('pathLength', 1); n.setAttribute('stroke-dasharray', '1 1');
+  if (sw) n.setAttribute('stroke-width', sw);
+  if (col && it.fill !== 'paper') { n.style.stroke = col; if (it.fill === 'ink') n.style.fill = col; }   // style.colors: a step drawn in its printed colour
+  return n;
+}
+
+// ---- timeline -------------------------------------------------------------
+const STEP = 1.5, GAP = 0.45, TAIL = 1.2;       // seconds
+let xfs = [];        // animated copies: a finished unit mirrored / rotated into place
+let tl = [];         // what the step list shows: the spec's steps, plus one closing 'repeat' step when parts are turned round
+let scansOK = false, shape, nodes = [], stepT = [], total = 0, t = 0, playing = false, last = 0, showGrid = true, showScan = false;
+
+function load(s) {
+  shape = s; nodes = []; stepT = []; xfs = []; tl = s.steps.slice();
+  const later = [];    // PART FIRST: every step draws ONE part (its grid, then its shape); the turned copies of all of them arrive together at the end
+  $('gGrid').replaceChildren(); $('gShape').replaceChildren(); $('steps').replaceChildren();
+  $('folio').textContent = `Book page ${s.page} · mark ${String(s.index).padStart(2, '0')}`;
+  $('name').textContent = s.name; $('cap').textContent = s.caption || '';
+  $('badge').textContent = s.status === 'confirmed' ? 'Confirmed' : 'Awaiting confirmation'; $('badge').className = 'badge ' + s.status;
+  let t0 = 0.3, sepDone = {};
+  const addLi = (st, i) => {
+    const li = document.createElement('li'); li.className = st.role;
+    li.innerHTML = `<button><span class="n">${String(i + 1).padStart(2, '0')}</span><span></span><span class="note"></span></button>`;
+    li.firstChild.children[1].textContent = st.label; li.querySelector('.note').textContent = st.note || '';
+    li.firstChild.onclick = () => { t = stepT[i][1]; playing = false; draw(); };
+    $('steps').appendChild(li);
+  };
+  const addStep = (st, i) => {
+    const host = st.role === 'grid' ? $('gGrid') : $('gShape'), n = st.items.length;
+    const stagger = n > 1 ? (STEP * 0.55) / (n - 1) : 0, dur = n > 1 ? STEP * 0.45 : STEP;
+    const cls = st.role === 'grid' ? 'g' : 's', sw = st.role === 'shape' ? s.style.stroke : 0;
+    let len = STEP; const col = st.role === 'shape' && s.style.colors ? s.style.colors[st.label] : null;
+    if (st.repeat && st.unit) {
+      // UNIT + REPEAT: draw only the first `unit` items, then mirror the finished unit across an axis (optional)
+      // and turn copies round the centre. The spec still lists every copy in `items` (verifiers and thumbnails use them).
+      const R = st.repeat, turns = R.n || 1, hasM = R.mirror != null, u = st.items.slice(0, st.unit);
+      len = STEP * (0.9 + (hasM ? 0.5 : 0));
+      const tDraw = STEP * 0.8, us = u.length > 1 ? (tDraw * 0.5) / (u.length - 1) : 0, ud = u.length > 1 ? tDraw * 0.5 : tDraw;
+      u.forEach((it, k) => { const node = itemNode(it, cls, sw, col); host.appendChild(node); nodes.push({ node, a: t0 + k * us, b: t0 + k * us + ud }); });
+      const done = () => { const g = el('g', {}); u.forEach(it => { const n = itemNode(it, cls, sw, col); n.removeAttribute('stroke-dasharray'); if (n._fill) n.style.strokeOpacity = 0; g.appendChild(n); }); return g; };
+      let tm = t0 + STEP * 0.9;
+      const cell = () => { const g = el('g', {}); g.appendChild(done()); if (hasM) { const m = done(); m.setAttribute('transform', `rotate(${R.mirror}) scale(1 -1) rotate(${-R.mirror})`); g.appendChild(m); } return g; };
+      if (hasM) { const m = done(); host.appendChild(m); xfs.push({ g: m, kind: 'mirror', axis: R.mirror, a: tm, b: tm + STEP * 0.45 }); tm += STEP * 0.5; }
+      for (let k = turns - 1; k >= 1; k--) { const g = cell(); host.appendChild(g); const x = { g, kind: 'rot', ang: k * 360 / turns, turns, a: 0, b: 0 }; xfs.push(x); later.push(x); }
+    } else st.items.forEach((it, k) => {
+      const node = itemNode(it, cls, sw, col);
+      host.appendChild(node); nodes.push({ node, a: t0 + k * stagger, b: t0 + k * stagger + dur });
+    });
+    stepT.push([t0, t0 + len]); t0 += len + GAP;
+    if (!sepDone[st.role]) { sepDone[st.role] = 1; const d = document.createElement('div'); d.className = 'sep'; d.textContent = st.role === 'grid' ? 'Grid' : 'Shape'; $('steps').appendChild(d); }
+    addLi(st, i);
+  };
+  s.steps.forEach(addStep);
+  if (later.length) {             // closing step: the finished part, guides and all, is turned round the centre
+    const ns = [...new Set(later.map(x => x.turns))], len = STEP * 1.5;
+    later.forEach(x => { x.a = t0; x.b = t0 + len * 0.85; });
+    tl.push({ role: 'shape', label: `Repeat the part ×${ns.join(' / ×')}`, note: `Everything above was drawn once, for a single part. The finished part, with its guides, is now turned about the centre ${ns.map(n => `${n} times (${+(360 / n).toFixed(2)}° each)`).join(' and ')} to complete the mark.` });
+    stepT.push([t0, t0 + len]); t0 += len + GAP; addLi(tl[tl.length - 1], tl.length - 1);
+  }
+  total = t0 - GAP + TAIL;
+  // frame follows the drawing: guides that reach past the mark are shown whole (up to 1.7 R), not cut off
+  let ext = 1.08;
+  const grow = it => { if (it.t === 'path') return it.segs.forEach(grow); const pts = it.t === 'line' ? [it.a, it.b] : it.t === 'poly' ? it.pts : it.t === 'dot' ? [it.c] : it.t === 'circle' ? [[Math.abs(it.c[0]) + it.r, Math.abs(it.c[1]) + it.r]] : [];
+    if (it.t === 'arc') { const n = Math.max(2, Math.ceil(Math.abs(it.a1 - it.a0) / 10)); for (let i = 0; i <= n; i++) { const q = rad(it.a0 + (it.a1 - it.a0) * i / n); pts.push([it.c[0] + it.r * Math.cos(q), it.c[1] + it.r * Math.sin(q)]); } }
+    for (const q of pts) ext = Math.max(ext, Math.abs(q[0]), Math.abs(q[1])); };
+  s.steps.forEach(st => st.items.forEach(grow));
+  const half = Math.min(1.7, ext) + 0.14; $('stage').setAttribute('viewBox', `${-half} ${-half} ${2 * half} ${2 * half}`);
+  $('stage').insertBefore($('gGrid'), s.style.fill ? null : $('gShape'));   // solid marks: grid rides on top so it stays readable over the ink
+  applyScan(s);
+  document.querySelectorAll('nav .tile').forEach(b => { const on = b.dataset.id === s.id; b.setAttribute('aria-current', on); if (on) { const L = $('list'); if (L.scrollWidth > L.clientWidth) L.scrollLeft = b.offsetLeft - L.offsetLeft - L.clientWidth / 2 + b.offsetWidth / 2; } });
+  t = 0; playing = true; last = performance.now(); draw();
+}
+
+const ease = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+function draw() {
+  for (const { node, a, b } of nodes) {
+    const p = ease(Math.min(1, Math.max(0, (t - a) / (b - a))));
+    if (node._dot) node.style.opacity = p; else if (node._fill) { const q = Math.min(1, p / 0.6); node.style.strokeDashoffset = 1 - q; node.style.fillOpacity = Math.max(0, (p - 0.6) / 0.4); node.style.strokeOpacity = p >= 1 ? 0 : 1; node.style.visibility = p > 0 ? 'visible' : 'hidden'; }
+    else { node.style.strokeDashoffset = 1 - p; node.style.strokeDasharray = p >= 1 ? 'none' : ''; node.style.visibility = p > 0 ? 'visible' : 'hidden'; }   // finished strokes drop the dash so closed shapes really close
+  }
+  for (const x of xfs) {
+    const raw = Math.min(1, Math.max(0, (t - x.a) / (x.b - x.a))), p = ease(raw);
+    x.g.style.visibility = raw > 0 ? 'visible' : 'hidden';
+    x.g.setAttribute('transform', x.kind === 'mirror' ? `rotate(${x.axis}) scale(1 ${1 - 2 * p}) rotate(${-x.axis})` : `rotate(${x.ang * p})`);
+  }
+  const tail = Math.min(1, Math.max(0, (t - (total - TAIL)) / (TAIL * 0.7)));     // grid recedes once the mark is complete
+  $('gGrid').style.opacity = showGrid ? 1 - 0.78 * tail : 0;
+  $('scan').style.opacity = showScan ? (shape.style.fill ? 1 : 0.55) : 0;
+  $('gShape').style.opacity = showScan && shape.style.fill ? 0.55 : 1;      // filled marks go translucent so the scan shows through
+  let cur = -1; stepT.forEach(([a], i) => { if (t >= a) cur = i; });
+  [...$('steps').querySelectorAll('li')].forEach((li, i) => li.classList.toggle('on', i === cur));
+  const st = tl[cur], pc = $('pcap').children;
+  pc[0].textContent = `${shape.name} · page ${shape.page}` + (st ? ` · ${st.role} ${String(cur + 1).padStart(2, '0')}/${String(tl.length).padStart(2, '0')}` : '');
+  pc[1].textContent = t >= total - TAIL * 0.3 ? shape.name : st ? st.label : ''; pc[2].textContent = t >= total - TAIL * 0.3 ? (shape.caption || '') : st ? (st.note || '') : '';
+  $('scrub').value = Math.round(1000 * t / total);
+  $('play').textContent = playing ? 'Pause' : (t >= total ? 'Replay' : 'Play');
+}
+let adv;                                          // when a mark is finished, hold it, then play the next one; after the last, start again
+function advance() {
+  clearTimeout(adv); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const id = shape.id; adv = setTimeout(() => { if (!playing && t >= total && shape.id === id) load(SHAPES[(SHAPES.findIndex(x => x.id === id) + 1) % SHAPES.length]); }, 2200);
+}
+function tick(now) {
+  if (playing) { t += (now - last) / 1000 * +$('speed').value; if (t >= total) { t = total; playing = false; advance(); } draw(); }
+  last = now; requestAnimationFrame(tick);
+}
+const curStep = () => { let c = -1; stepT.forEach(([a, b], i) => { if (t >= b - 1e-6) c = i; }); return c; };
+const goStep = i => { playing = false; t = i < 0 ? 0 : i >= stepT.length ? total : stepT[i][1]; draw(); };
+$('play').onclick = () => { if (t >= total) t = 0; playing = !playing; draw(); };
+$('prev').onclick = () => goStep(curStep() - 1);
+$('next').onclick = () => goStep(curStep() + 1);
+$('scrub').oninput = e => { playing = false; t = total * e.target.value / 1000; draw(); };
+const toggle = (id, fn) => $(id).onclick = () => { const v = $(id).getAttribute('aria-pressed') !== 'true'; $(id).setAttribute('aria-pressed', v); fn(v); draw(); };
+toggle('tGrid', v => showGrid = v); toggle('tScan', v => showScan = v && scansOK); toggle('tPresent', v => {                  // P: full-screen presentation; Esc or P leaves it
+  document.body.classList.toggle('present', v);
+  if (v && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  if (!v && document.fullscreenElement) document.exitFullscreen();
+});
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('present')) $('tPresent').click(); });
+const stepMark = d => { const i = SHAPES.findIndex(x => x.id === shape.id) + d; if (SHAPES[i]) load(SHAPES[i]); };
+$('prevMark').onclick = () => stepMark(-1); $('nextMark').onclick = () => stepMark(1);
+{ let x0 = null, y0 = 0;                       // swipe the drawing left / right to change mark
+  $('stageWrap').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  $('stageWrap').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) stepMark(dx < 0 ? 1 : -1); }, { passive: true }); }
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT') return;
+  const k = e.key.toLowerCase(), map = { ' ': 'play', arrowleft: 'prev', arrowright: 'next', g: 'tGrid', s: 'tScan' };
+  if (map[k]) { e.preventDefault(); $(map[k]).click(); }
+  if (k === 'arrowdown' || k === 'arrowup') { e.preventDefault(); stepMark(k === 'arrowdown' ? 1 : -1); }
+});
+
+// ---- rail: marks grouped by book page -------------------------------------
+function buildRail() {
+$('list').replaceChildren();
+const pages = {}; SHAPES.forEach(s => (pages[s.page] = pages[s.page] || []).push(s));
+for (const pg of Object.keys(pages).sort((a, b) => a - b)) {
+  const h = document.createElement('div'); h.className = 'pg'; h.textContent = `Page ${pg}`; $('list').appendChild(h);
+  const g = document.createElement('div'); g.className = 'grid'; $('list').appendChild(g);
+  for (const s of pages[pg]) {
+    const b = document.createElement('button'); b.className = 'tile'; b.dataset.id = s.id; b.title = s.name; b.setAttribute('aria-label', s.name);
+    const sv = el('svg', { viewBox: '-1.08 -1.08 2.16 2.16' });
+    s.steps.filter(st => st.role === 'shape').forEach(st => st.items.forEach(it => { const n = itemNode(it, 's', s.style.fill ? 0.0001 : Math.max(s.style.stroke, 0.03), s.style.colors ? s.style.colors[st.label] : null); n.removeAttribute('stroke-dasharray'); sv.appendChild(n); }));
+    const i = document.createElement('i'); i.className = s.status;
+    b.append(sv, i); b.onclick = () => load(s); g.appendChild(b);
+  }
+}
+if (shape) document.querySelectorAll('nav .tile').forEach(b => b.setAttribute('aria-current', b.dataset.id === shape.id));
+}
+buildRail();
+
+// ---- live update: pick up new or changed drawings without a refresh ----------
+// shapes.js is re-read every few seconds (works from file:// too). New marks appear in the rail with a notice;
+// the mark on screen is only swapped if its own drawing changed, and it keeps its place in the timeline.
+let sig = JSON.stringify(SHAPES);
+function poll() {
+  const sc = document.createElement('script'); sc.src = 'shapes/shapes.js?ts=' + Date.now();
+  sc.onload = () => {
+    sc.remove(); const now = JSON.stringify(SHAPES); if (now === sig) return;
+    const old = JSON.parse(sig), ids = new Set(old.map(x => x.id)); sig = now;
+    const fresh = SHAPES.filter(x => !ids.has(x.id)), cur = SHAPES.find(x => x.id === shape.id);
+    const changed = cur && JSON.stringify(cur) !== JSON.stringify(old.find(x => x.id === shape.id));
+    if (changed) { const keepT = t, wasPlaying = playing; load(cur); t = Math.min(keepT, total); playing = wasPlaying; draw(); } else if (cur) shape = cur;
+    buildRail();
+    if (fresh.length) notify(fresh);
+  };
+  sc.onerror = () => sc.remove();          // file being rewritten: try again next tick
+  document.head.appendChild(sc);
+}
+function notify(fresh) {
+  const n = $('notice'), pend = fresh.filter(x => x.status !== 'confirmed'), last = (pend.length ? pend : fresh).slice(-1)[0];
+  n.querySelector('span').textContent = fresh.length === 1 ? `New drawing: ${last.name} (page ${last.page})` : `${fresh.length} new drawings, latest: ${last.name}`;
+  n.querySelector('button').onclick = () => { load(SHAPES.find(x => x.id === last.id)); n.hidden = true; };
+  n.hidden = false; clearTimeout(notify.h); notify.h = setTimeout(() => n.hidden = true, 20000);
+}
+
+
+function applyScan(s) {                                   // scan crops are local study files, not published: only used when present
+  const sc = $('scan');
+  if (scansOK && s.scan && s.fit) { const h = 256 / (220 * s.fit.scale); sc.setAttribute('href', s.scan); for (const [k, v] of [['x', -h], ['y', -h], ['width', 2 * h], ['height', 2 * h]]) sc.setAttribute(k, v); const sh = s.fit.shift || [0, 0], k = 220 * s.fit.scale; sc.setAttribute('transform', `rotate(${-s.fit.tilt}) translate(${-sh[0] / k} ${-sh[1] / k})`); }
+  else sc.removeAttribute('href');
+}
+$('tScan').style.display = 'none';
+{ const first = SHAPES.find(x => x.scan), probe = new Image();
+  probe.onload = () => { scansOK = true; $('tScan').style.display = ''; showScan = $('tScan').getAttribute('aria-pressed') === 'true'; if (shape) { applyScan(shape); draw(); } };
+  probe.onerror = () => { showScan = false; $('tScan').setAttribute('aria-pressed', false); if (shape) draw(); };
+  if (first) probe.src = first.scan; }
+
+load(SHAPES.find(x => x.id === new URLSearchParams(location.search).get('id')) || SHAPES[0]);
+const at = new URLSearchParams(location.search).get('t');     // ?t=0..1 opens paused at that point of the timeline
+if (new URLSearchParams(location.search).has('present')) { document.body.classList.add('present'); $('tPresent').setAttribute('aria-pressed', true); }
+if (at !== null) { playing = false; t = total * Math.min(1, Math.max(0, +at)); if (new URLSearchParams(location.search).has('scan')) $('tScan').click(); draw(); }
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

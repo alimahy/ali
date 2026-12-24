@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<script src="demo.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pipeline · Nexora CRM</title>
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/app.css">
+
+</head>
+<body data-sample class="crm">
+<a class="skip" href="#crm-main">Skip to content</a>
+<div class="crm-shell">
+ <aside class="crm-side">
+  <a class="crm-brand" href="portal.html"><img src="assets/img/logo.png" alt="Nexora"><span>CRM</span></a>
+  <nav class="crm-nav" aria-label="CRM">
+       <a href="portal.html">Dashboard <b class="badge">3</b></a>
+       <a href="portal-leads.html">Leads <b class="badge">9</b></a>
+       <a href="portal-pipeline.html" aria-current="page">Pipeline</a>
+       <a href="portal-new.html">+ New lead</a>
+       <a href="portal-signature.html">Email signature</a>
+       <a href="portal-users.html">Users</a>
+     </nav>
+  <div class="crm-me">
+   <span>Omar Haddad<small>Admin (CRM + users)</small></span>
+   <a href="index.html">View site ↗</a>
+   <a href="portal-account.html">My account</a>
+   <form method="post"><button class="linklike" type="submit">Sign out</button></form>
+  </div>
+ </aside>
+ <main class="crm-main" id="crm-main">
+<header class="crm-head">
+ <div><p class="eyebrow">CRM</p><h1 class="h-md">Pipeline</h1>
+  <p class="muted">Drag a card to another column to change its stage (or use the menu on the card). Lost leads show for 30 days.</p></div>
+ <div class="head-actions">
+  <a class="btn btn-ghost" href="portal-pipeline-mine.html">Mine</a>
+  <a class="btn btn-primary" href="portal-pipeline.html">Everyone</a>
+ </div>
+</header>
+
+<div class="board" data-board>
+  <section class="board-col" data-stage="new" aria-label="New">
+  <h2 class="board-h"><span class="dot pill-new"></span>New <span class="muted" data-count>9</span></h2>
+  <div class="board-list" data-dropzone>
+      <article class="board-card" draggable="true" data-id="27">
+    <a href="portal-lead-27.html" class="bc-name">Elena Haddad</a>
+    <span class="bc-meta">Rent (tenant) · Apartment</span>
+    <span class="bc-meta">Ajman, Al Rashidiya</span>    <span class="bc-money">AED 60,000</span>    <span class="bc-foot">
+     <span>Unassigned</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Elena Haddad to stage"><option value="new" selected>New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="12">
+    <a href="portal-lead-12.html" class="bc-name">Yousef Weber</a>
+    <span class="bc-meta">Invest · Whole building</span>
+    <span class="bc-meta">Sharjah, Al Khan</span>    <span class="bc-money">AED 900,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Yousef Weber to stage"><option value="new" selected>New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="17">
+    <a href="portal-lead-17.html" class="bc-name">Hassan Rahman</a>
+    <span class="bc-meta">Rent (tenant) · Apartment</span>
+    <span class="bc-meta">Dubai, JVC</span>    <span class="bc-money">AED 75,000</span>    <span class="bc-foot">
+     <span>Unassigned</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Hassan Rahman to stage"><option value="new" selected>New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="16">
+    <a href="portal-lead-16.html" class="bc-name">Fatima Rossi</a>
+    <span class="bc-meta">Commercial space · Warehouse / industrial</span>
+    <span class="bc-meta">Sharjah, Al Khan</span>    <span class="bc-money">AED 2,600,000</span>    <span class="bc-foot">
+     <span>Khalid Mansour</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Fatima Rossi to stage"><option value="new" selected>New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="41">
+    <a href="portal-lead-41.html" class="bc-name">Lina Saleh</a>
+    <span class="bc-meta">Commercial space · Warehouse / industrial</span>
+    <span class="bc-meta">Ajman, Al Jurf</span>    <span class="bc-money">AED 480,000</span>    <span class="bc-foot">
+     <span>Unassigned</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Lina Saleh to stage"><option value="new" selected>New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="33">
+    <a href="portal-lead-33.html" class="bc-name">Peter Rahman</a>
+    <span class="bc-meta">Buy (off-plan) · Apartment</span>
+    <span class="bc-meta">Sharjah, Al Khan</span>    <span class="bc-money">AED 480,000</span>    <span class="bc-foot">
+     <span>Unassigned</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Peter Rahman to stage"><option value="new" selected>New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="40">
+    <a href="portal-lead-40.html" class="bc-name">Khalid Nasser</a>
+    <span class="bc-meta">Land / plot · Land / plot</span>
+    <span class="bc-meta">Ajman, Al Jurf</span>    <span class="bc-money">AED 480,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Khalid Nasser to stage"><option value="new" selected>New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="48">
+    <a href="portal-lead-48.html" class="bc-name">Khalid Petrova</a>
+    <span class="bc-meta">Rent (tenant) · Apartment</span>
+    <span class="bc-meta">Ajman, Al Nuaimiya</span>    <span class="bc-money">AED 75,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Khalid Petrova to stage"><option value="new" selected>New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="30">
+    <a href="portal-lead-30.html" class="bc-name">Marcus Aziz</a>
+    <span class="bc-meta">Buy (ready) · Apartment</span>
+    <span class="bc-meta">Ajman, Al Jurf</span>    <span class="bc-money">AED 1,800,000</span>    <span class="bc-foot">
+     <span>Sara Nasser</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Marcus Aziz to stage"><option value="new" selected>New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+     </div>
+ </section>
+  <section class="board-col" data-stage="contacted" aria-label="Contacted">
+  <h2 class="board-h"><span class="dot pill-contacted"></span>Contacted <span class="muted" data-count>9</span></h2>
+  <div class="board-list" data-dropzone>
+      <article class="board-card" draggable="true" data-id="8">
+    <a href="portal-lead-8.html" class="bc-name">Reem Menon</a>
+    <span class="bc-meta">Buy (off-plan) · Apartment</span>
+    <span class="bc-meta">Ajman, Al Jurf</span>    <span class="bc-money">AED 900,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+     <span class="is-late">22 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Reem Menon to stage"><option value="new">New</option><option value="contacted" selected>Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="28">
+    <a href="portal-lead-28.html" class="bc-name">Huda Darwish</a>
+    <span class="bc-meta">Property management · Apartment</span>
+    <span class="bc-meta">Ajman, Al Zorah</span>    <span class="bc-money">AED 900,000</span>    <span class="bc-foot">
+     <span>Khalid Mansour</span>
+     <span class="is-late">24 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Huda Darwish to stage"><option value="new">New</option><option value="contacted" selected>Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="42">
+    <a href="portal-lead-42.html" class="bc-name">Sofia Nasser</a>
+    <span class="bc-meta">Commercial space · Warehouse / industrial</span>
+    <span class="bc-meta">Ajman, Al Nuaimiya</span>    <span class="bc-money">AED 900,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+     <span class="is-late">24 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Sofia Nasser to stage"><option value="new">New</option><option value="contacted" selected>Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="38">
+    <a href="portal-lead-38.html" class="bc-name">Anna Al Suwaidi</a>
+    <span class="bc-meta">Rent (tenant) · Apartment</span>
+    <span class="bc-meta">Dubai, JVC</span>    <span class="bc-money">AED 60,000</span>    <span class="bc-foot">
+     <span>Lina Farouk</span>
+     <span class="">25 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Anna Al Suwaidi to stage"><option value="new">New</option><option value="contacted" selected>Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="15">
+    <a href="portal-lead-15.html" class="bc-name">Noor Nasser</a>
+    <span class="bc-meta">Rent (tenant) · Apartment</span>
+    <span class="bc-meta">Dubai, JVC</span>    <span class="bc-money">AED 60,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+     <span class="">26 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Noor Nasser to stage"><option value="new">New</option><option value="contacted" selected>Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="46">
+    <a href="portal-lead-46.html" class="bc-name">Sara Saleh</a>
+    <span class="bc-meta">Buy (ready) · Townhouse</span>
+    <span class="bc-meta">Ajman, Emirates City</span>    <span class="bc-money">AED 750,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+     <span class="">29 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Sara Saleh to stage"><option value="new">New</option><option value="contacted" selected>Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="47">
+    <a href="portal-lead-47.html" class="bc-name">Hala Barakat</a>
+    <span class="bc-meta">Buy (ready) · Villa</span>
+    <span class="bc-meta">Ajman, Al Zorah</span>    <span class="bc-money">AED 480,000</span>    <span class="bc-foot">
+     <span>Khalid Mansour</span>
+     <span class="">30 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Hala Barakat to stage"><option value="new">New</option><option value="contacted" selected>Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="20">
+    <a href="portal-lead-20.html" class="bc-name">Hala Rahman</a>
+    <span class="bc-meta">Property management · Apartment</span>
+    <span class="bc-meta">Ajman, Al Zorah</span>    <span class="bc-money">AED 1,800,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+     <span class="">30 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Hala Rahman to stage"><option value="new">New</option><option value="contacted" selected>Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="7">
+    <a href="portal-lead-7.html" class="bc-name">Huda Rahman</a>
+    <span class="bc-meta">Let out (landlord) · Apartment</span>
+    <span class="bc-meta">Ajman, Al Rashidiya</span>    <span class="bc-money">AED 620,000</span>    <span class="bc-foot">
+     <span>Khalid Mansour</span>
+     <span class="">1 Jan</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Huda Rahman to stage"><option value="new">New</option><option value="contacted" selected>Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+     </div>
+ </section>
+  <section class="board-col" data-stage="qualified" aria-label="Qualified">
+  <h2 class="board-h"><span class="dot pill-qualified"></span>Qualified <span class="muted" data-count>8</span></h2>
+  <div class="board-list" data-dropzone>
+      <article class="board-card" draggable="true" data-id="21">
+    <a href="portal-lead-21.html" class="bc-name">Daniel Kapoor</a>
+    <span class="bc-meta">Commercial space · Shop / retail</span>
+    <span class="bc-meta">Ajman, Al Zorah</span>    <span class="bc-money">AED 620,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+     <span class="">25 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Daniel Kapoor to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified" selected>Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="34">
+    <a href="portal-lead-34.html" class="bc-name">Marcus Nasser</a>
+    <span class="bc-meta">Buy (ready) · Apartment</span>
+    <span class="bc-meta">Ajman, Emirates City</span>    <span class="bc-money">AED 620,000</span>    <span class="bc-foot">
+     <span>Khalid Mansour</span>
+     <span class="">25 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Marcus Nasser to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified" selected>Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="49">
+    <a href="portal-lead-49.html" class="bc-name">Noor Menon</a>
+    <span class="bc-meta">Buy (off-plan) · Townhouse</span>
+    <span class="bc-meta">Ajman, Al Zorah</span>    <span class="bc-money">AED 1,250,000</span>    <span class="bc-foot">
+     <span>Lina Farouk</span>
+     <span class="">25 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Noor Menon to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified" selected>Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="36">
+    <a href="portal-lead-36.html" class="bc-name">Rashid Haddad</a>
+    <span class="bc-meta">Commercial space · Warehouse / industrial</span>
+    <span class="bc-meta">Ajman, Al Rashidiya</span>    <span class="bc-money">AED 900,000</span>    <span class="bc-foot">
+     <span>Khalid Mansour</span>
+     <span class="">27 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Rashid Haddad to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified" selected>Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="14">
+    <a href="portal-lead-14.html" class="bc-name">Yousef Nasser</a>
+    <span class="bc-meta">Buy (off-plan) · Townhouse</span>
+    <span class="bc-meta">Ajman Corniche</span>    <span class="bc-money">AED 900,000</span>    <span class="bc-foot">
+     <span>Khalid Mansour</span>
+     <span class="">29 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Yousef Nasser to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified" selected>Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="22">
+    <a href="portal-lead-22.html" class="bc-name">Ahmed Rossi</a>
+    <span class="bc-meta">Buy (ready) · Villa</span>
+    <span class="bc-meta">Sharjah, Al Khan</span>    <span class="bc-money">AED 900,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+     <span class="">30 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Ahmed Rossi to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified" selected>Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="37">
+    <a href="portal-lead-37.html" class="bc-name">Aisha Haddad</a>
+    <span class="bc-meta">Invest · Apartment</span>
+    <span class="bc-meta">Ajman, Al Jurf</span>    <span class="bc-money">AED 1,250,000</span>    <span class="bc-foot">
+     <span>Lina Farouk</span>
+     <span class="">31 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Aisha Haddad to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified" selected>Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="18">
+    <a href="portal-lead-18.html" class="bc-name">Dina Darwish</a>
+    <span class="bc-meta">Invest · Whole building</span>
+    <span class="bc-meta">Ajman, Al Nuaimiya</span>    <span class="bc-money">AED 1,800,000</span>    <span class="bc-foot">
+     <span>Sara Nasser</span>
+     <span class="">31 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Dina Darwish to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified" selected>Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+     </div>
+ </section>
+  <section class="board-col" data-stage="viewing" aria-label="Viewing">
+  <h2 class="board-h"><span class="dot pill-viewing"></span>Viewing <span class="muted" data-count>7</span></h2>
+  <div class="board-list" data-dropzone>
+      <article class="board-card" draggable="true" data-id="3">
+    <a href="portal-lead-3.html" class="bc-name">Reem Saleh</a>
+    <span class="bc-meta">Land / plot · Land / plot</span>
+    <span class="bc-meta">Ajman, Al Nuaimiya</span>    <span class="bc-money">AED 750,000</span>    <span class="bc-foot">
+     <span>Sara Nasser</span>
+     <span class="is-late">22 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Reem Saleh to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing" selected>Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="10">
+    <a href="portal-lead-10.html" class="bc-name">Omar Al Amiri</a>
+    <span class="bc-meta">Buy (off-plan) · Apartment</span>
+    <span class="bc-meta">Sharjah, Al Khan</span>    <span class="bc-money">AED 480,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+     <span class="is-late">24 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Omar Al Amiri to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing" selected>Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="31">
+    <a href="portal-lead-31.html" class="bc-name">Bilal Kapoor</a>
+    <span class="bc-meta">Rent (tenant) · Apartment</span>
+    <span class="bc-meta">Ajman, Al Rashidiya</span>    <span class="bc-money">AED 75,000</span>    <span class="bc-foot">
+     <span>Lina Farouk</span>
+     <span class="">25 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Bilal Kapoor to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing" selected>Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="1">
+    <a href="portal-lead-1.html" class="bc-name">Reem Mansour</a>
+    <span class="bc-meta">Sell · Villa</span>
+    <span class="bc-meta">Ajman, Al Jurf</span>    <span class="bc-money">AED 750,000</span>    <span class="bc-foot">
+     <span>Sara Nasser</span>
+     <span class="">25 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Reem Mansour to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing" selected>Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="5">
+    <a href="portal-lead-5.html" class="bc-name">Elena Darwish</a>
+    <span class="bc-meta">Buy (off-plan) · Apartment</span>
+    <span class="bc-meta">Ajman, Al Zorah</span>    <span class="bc-money">AED 480,000</span>    <span class="bc-foot">
+     <span>Sara Nasser</span>
+     <span class="">25 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Elena Darwish to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing" selected>Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="44">
+    <a href="portal-lead-44.html" class="bc-name">Omar Petrova</a>
+    <span class="bc-meta">Let out (landlord) · Apartment</span>
+    <span class="bc-meta">Ajman, Al Zorah</span>    <span class="bc-money">AED 480,000</span>    <span class="bc-foot">
+     <span>Khalid Mansour</span>
+     <span class="">27 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Omar Petrova to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing" selected>Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="26">
+    <a href="portal-lead-26.html" class="bc-name">James Rossi</a>
+    <span class="bc-meta">Let out (landlord) · Apartment</span>
+    <span class="bc-meta">Ajman Corniche</span>    <span class="bc-money">AED 1,250,000</span>    <span class="bc-foot">
+     <span>Lina Farouk</span>
+     <span class="">30 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move James Rossi to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing" selected>Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+     </div>
+ </section>
+  <section class="board-col" data-stage="offer" aria-label="Offer / negotiation">
+  <h2 class="board-h"><span class="dot pill-offer"></span>Offer / negotiation <span class="muted" data-count>4</span></h2>
+  <div class="board-list" data-dropzone>
+      <article class="board-card" draggable="true" data-id="39">
+    <a href="portal-lead-39.html" class="bc-name">Anna Iqbal</a>
+    <span class="bc-meta">Commercial space · Shop / retail</span>
+    <span class="bc-meta">Dubai, JVC</span>    <span class="bc-money">AED 750,000</span>    <span class="bc-foot">
+     <span>Sara Nasser</span>
+     <span class="">25 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Anna Iqbal to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer" selected>Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="2">
+    <a href="portal-lead-2.html" class="bc-name">Samir Weber</a>
+    <span class="bc-meta">Invest · Whole building</span>
+    <span class="bc-meta">Ajman Corniche</span>    <span class="bc-money">AED 620,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+     <span class="">25 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Samir Weber to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer" selected>Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="24">
+    <a href="portal-lead-24.html" class="bc-name">Aisha Al Amiri</a>
+    <span class="bc-meta">Buy (ready) · Villa</span>
+    <span class="bc-meta">Ajman, Al Nuaimiya</span>    <span class="bc-money">AED 2,600,000</span>    <span class="bc-foot">
+     <span>Khalid Mansour</span>
+     <span class="">26 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Aisha Al Amiri to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer" selected>Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="25">
+    <a href="portal-lead-25.html" class="bc-name">Fatima Rahman</a>
+    <span class="bc-meta">Rent (tenant) · Apartment</span>
+    <span class="bc-meta">Ajman, Al Rashidiya</span>    <span class="bc-money">AED 60,000</span>    <span class="bc-foot">
+     <span>Khalid Mansour</span>
+     <span class="">31 Dec</span>    </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Fatima Rahman to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer" selected>Offer / negotiation</option><option value="won">Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+     </div>
+ </section>
+  <section class="board-col" data-stage="won" aria-label="Won">
+  <h2 class="board-h"><span class="dot pill-won"></span>Won <span class="muted" data-count>6</span></h2>
+  <div class="board-list" data-dropzone>
+      <article class="board-card" draggable="true" data-id="29">
+    <a href="portal-lead-29.html" class="bc-name">Bilal Haddad</a>
+    <span class="bc-meta">Buy (off-plan) · Townhouse</span>
+    <span class="bc-meta">Ajman, Al Zorah</span>    <span class="bc-money">AED 620,000</span>    <span class="bc-foot">
+     <span>Lina Farouk</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Bilal Haddad to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won" selected>Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="6">
+    <a href="portal-lead-6.html" class="bc-name">Omar Novak</a>
+    <span class="bc-meta">Invest · Whole building</span>
+    <span class="bc-meta">Sharjah, Al Khan</span>    <span class="bc-money">AED 480,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Omar Novak to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won" selected>Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="45">
+    <a href="portal-lead-45.html" class="bc-name">Vikram Hughes</a>
+    <span class="bc-meta">Buy (off-plan) · Apartment</span>
+    <span class="bc-meta">Ajman, Al Nuaimiya</span>    <span class="bc-money">AED 2,600,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Vikram Hughes to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won" selected>Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="19">
+    <a href="portal-lead-19.html" class="bc-name">Layla Mansour</a>
+    <span class="bc-meta">Let out (landlord) · Apartment</span>
+    <span class="bc-meta">Ajman, Emirates City</span>    <span class="bc-money">AED 1,800,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Layla Mansour to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won" selected>Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="35">
+    <a href="portal-lead-35.html" class="bc-name">Lina Rahman</a>
+    <span class="bc-meta">Commercial space · Shop / retail</span>
+    <span class="bc-meta">Ajman, Al Zorah</span>    <span class="bc-money">AED 750,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Lina Rahman to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won" selected>Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="11">
+    <a href="portal-lead-11.html" class="bc-name">Fatima Barakat</a>
+    <span class="bc-meta">Let out (landlord) · Apartment</span>
+    <span class="bc-meta">Ajman Corniche</span>    <span class="bc-money">AED 900,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Fatima Barakat to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won" selected>Won</option><option value="lost">Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+     </div>
+ </section>
+  <section class="board-col" data-stage="lost" aria-label="Lost">
+  <h2 class="board-h"><span class="dot pill-lost"></span>Lost <span class="muted" data-count>4</span></h2>
+  <div class="board-list" data-dropzone>
+      <article class="board-card" draggable="true" data-id="32">
+    <a href="portal-lead-32.html" class="bc-name">Fatima Saleh</a>
+    <span class="bc-meta">Buy (off-plan) · Apartment</span>
+    <span class="bc-meta">Ajman, Al Jurf</span>    <span class="bc-money">AED 620,000</span>    <span class="bc-foot">
+     <span>Lina Farouk</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Fatima Saleh to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost" selected>Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="9">
+    <a href="portal-lead-9.html" class="bc-name">Dina Novak</a>
+    <span class="bc-meta">Rent (tenant) · Apartment</span>
+    <span class="bc-meta">Ajman, Al Zorah</span>    <span class="bc-money">AED 45,000</span>    <span class="bc-foot">
+     <span>Omar Haddad</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Dina Novak to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost" selected>Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="43">
+    <a href="portal-lead-43.html" class="bc-name">Marcus Darwish</a>
+    <span class="bc-meta">Invest · Whole building</span>
+    <span class="bc-meta">Ajman, Emirates City</span>    <span class="bc-money">AED 750,000</span>    <span class="bc-foot">
+     <span>Sara Nasser</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move Marcus Darwish to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost" selected>Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+      <article class="board-card" draggable="true" data-id="13">
+    <a href="portal-lead-13.html" class="bc-name">James Hughes</a>
+    <span class="bc-meta">Buy (ready) · Townhouse</span>
+    <span class="bc-meta">Ajman, Al Nuaimiya</span>    <span class="bc-money">AED 1,250,000</span>    <span class="bc-foot">
+     <span>Khalid Mansour</span>
+         </span>
+    <label class="bc-move"><span class="sr-only">Move to</span>
+     <select data-move aria-label="Move James Hughes to stage"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="viewing">Viewing</option><option value="offer">Offer / negotiation</option><option value="won">Won</option><option value="lost" selected>Lost</option><option value="spam">Spam (filtered)</option></select>
+    </label>
+   </article>
+     </div>
+ </section>
+ </div>
+
+ </main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

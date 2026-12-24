@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<script src="demo.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Email signature · Nexora CRM</title>
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/app.css">
+
+</head>
+<body data-sample class="crm">
+<a class="skip" href="#crm-main">Skip to content</a>
+<div class="crm-shell">
+ <aside class="crm-side">
+  <a class="crm-brand" href="portal.html"><img src="assets/img/logo.png" alt="Nexora"><span>CRM</span></a>
+  <nav class="crm-nav" aria-label="CRM">
+       <a href="portal.html">Dashboard <b class="badge">3</b></a>
+       <a href="portal-leads.html">Leads <b class="badge">9</b></a>
+       <a href="portal-pipeline.html">Pipeline</a>
+       <a href="portal-new.html">+ New lead</a>
+       <a href="portal-signature.html" aria-current="page">Email signature</a>
+       <a href="portal-users.html">Users</a>
+     </nav>
+  <div class="crm-me">
+   <span>Omar Haddad<small>Admin (CRM + users)</small></span>
+   <a href="index.html">View site ↗</a>
+   <a href="portal-account.html">My account</a>
+   <form method="post"><button class="linklike" type="submit">Sign out</button></form>
+  </div>
+ </aside>
+ <main class="crm-main" id="crm-main">
+<header class="crm-head">
+ <div><p class="eyebrow">Tools</p><h1 class="h-md">Email signature</h1>
+  <p class="muted">Fill in your details, then copy the version you want and paste it into your email settings. Your details are remembered in this browser.</p></div>
+</header>
+
+<div class="sig-grid">
+ <section class="panel sig-form">
+  <h2 class="h-sm">Your details</h2>
+  <form class="fgrid" id="sig-form" autocomplete="off" onsubmit="return false">
+   <div class="field"><label for="s-name">Full name</label><input id="s-name" data-k="name" maxlength="60"></div>
+   <div class="field"><label for="s-title">Job title</label><input id="s-title" data-k="title" maxlength="60" placeholder="Property Consultant"></div>
+   <div class="field"><label for="s-name-ar">Name in Arabic (optional)</label><input id="s-name-ar" data-k="nameAr" maxlength="60" dir="rtl"></div>
+   <div class="field"><label for="s-title-ar">Job title in Arabic (optional)</label><input id="s-title-ar" data-k="titleAr" maxlength="60" dir="rtl" placeholder="مستشار عقاري"></div>
+   <div class="field"><label for="s-mobile">Mobile / WhatsApp</label><input id="s-mobile" data-k="mobile" inputmode="tel" maxlength="24" placeholder="+971 50 123 4567"><small class="sig-hint" id="s-mobile-hint"></small></div>
+   <div class="field"><label for="s-email">Email</label><input id="s-email" data-k="email" type="email" maxlength="120"></div>
+   <div class="field"><label for="s-office">Office line</label><input id="s-office" data-k="office" maxlength="24"></div>
+   <div class="field"><label for="s-address">Address</label><input id="s-address" data-k="address" maxlength="90"></div>
+   <div class="field span-2 sig-checks">
+    <label><input type="checkbox" data-k="showWa" checked> WhatsApp link</label>
+    <label><input type="checkbox" data-k="showAddress" checked> Address</label>
+    <label><input type="checkbox" data-k="showArabic" checked> Arabic line (when filled)</label>
+   </div>
+  </form>
+  <details class="sig-help">
+   <summary>How to add it to your email</summary>
+   <ul>
+    <li><b>Gmail:</b> Settings (gear) → See all settings → General → Signature → Create new → paste → Save changes at the bottom.</li>
+    <li><b>Outlook (web / new Outlook):</b> Settings → Accounts → Signatures → New signature → paste → Save.</li>
+    <li><b>Outlook (Windows app):</b> File → Options → Mail → Signatures → New → paste.</li>
+    <li><b>Apple Mail:</b> Settings → Signatures → + → untick "Always match my default message font" → paste.</li>
+    <li><b>iPhone / Android:</b> use the Gmail or Outlook app's signature setting; phones keep text only, so the web version is the one with the logo.</li>
+   </ul>
+  </details>
+ </section>
+
+ <section class="sig-previews">
+  <div class="panel sig-card">
+   <div class="sig-card-head"><h2 class="h-sm">Green</h2>
+    <div class="sig-actions"><button class="btn-mini" type="button" data-copy-sig="green">Copy signature</button><button class="btn-mini" type="button" data-dl-sig="green">Download .html</button></div></div>
+   <div class="sig-stage sig-stage--light"><div id="sig-green"></div></div>
+  </div>
+  <div class="panel sig-card">
+   <div class="sig-card-head"><h2 class="h-sm">Light</h2>
+    <div class="sig-actions"><button class="btn-mini" type="button" data-copy-sig="light">Copy signature</button><button class="btn-mini" type="button" data-dl-sig="light">Download .html</button></div></div>
+   <div class="sig-stage"><div id="sig-light"></div></div>
+  </div>
+  <p class="muted sig-status" id="sig-status" role="status" aria-live="polite"></p>
+ </section>
+</div>
+
+<script>
+(function () {
+  var INIT = {"name":"Omar Haddad","email":"omar@example.com","logoLime":"assets/img/sig-logo-lime.png","logoGreen":"assets/img/sig-logo-green.png","site":"nexora.example","siteUrl":"https://nexora.example/","office":"+971 50 000 0000","address":"Office 1104, Al Diwan Tower B, Ajman Corniche, UAE"};
+  var KEY = "nx-signature";
+  var form = document.getElementById("sig-form");
+  var fields = [].slice.call(form.querySelectorAll("[data-k]"));
+  var status = document.getElementById("sig-status");
+
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  var defaults = { name: INIT.name, email: INIT.email, office: INIT.office, address: INIT.address, title: "", nameAr: "", titleAr: "", mobile: "",
+                   showWa: true, showAddress: true, showArabic: true };
+  fields.forEach(function (f) {
+    var k = f.getAttribute("data-k"), v = saved[k] !== undefined ? saved[k] : defaults[k];
+    if (f.type === "checkbox") f.checked = !!v; else f.value = v || "";
+  });
+
+  function read() {
+    var d = {};
+    fields.forEach(function (f) { var k = f.getAttribute("data-k"); d[k] = f.type === "checkbox" ? f.checked : f.value.trim(); });
+    return d;
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function digits(s) { return String(s).replace(/[^\d+]/g, "").replace(/^00/, "+"); }
+
+  // UAE numbers typed locally (050…) become +971 50 …; anything with a + is kept as typed.
+  function tidyPhone(v) {
+    var d = String(v).replace(/[\s\-().]/g, "");
+    if (/^0?5[024568]\d{7}$/.test(d)) { d = d.replace(/^0/, ""); return "+971 " + d.slice(0, 2) + " " + d.slice(2, 5) + " " + d.slice(5); }
+    if (/^(\+|00)9715[024568]\d{7}$/.test(d)) { d = d.replace(/^(\+|00)971/, ""); return "+971 " + d.slice(0, 2) + " " + d.slice(2, 5) + " " + d.slice(5); }
+    return v;
+  }
+
+  /* Email-safe markup: tables, inline styles, web-safe fonts, hosted PNG logo. */
+  function build(d, theme) {
+    var green = theme === "green";
+    var C = green
+      ? { bg: "#223C3F", name: "#F2F0EB", title: "#D9E286", text: "#DCE3DC", label: "#D9E286", link: "#F2F0EB", rule: "#4E6B63", logo: INIT.logoLime }
+      : { bg: "#F7F6F1", name: "#223C3F", title: "#6F7C2E", text: "#46595B", label: "#8C9A3A", link: "#223C3F", rule: "#D9E286", logo: INIT.logoGreen };
+    var F = "font-family:Arial,Helvetica,sans-serif;";
+    function row(label, html) {
+      return '<tr><td style="' + F + 'font-size:11px;font-weight:bold;letter-spacing:1px;color:' + C.label + ';padding:2px 10px 2px 0;vertical-align:top;white-space:nowrap;">' + label +
+        '</td><td style="' + F + 'font-size:13px;line-height:19px;color:' + C.text + ';padding:2px 0;">' + html + '</td></tr>';
+    }
+    function a(href, text) { return '<a href="' + esc(href) + '" style="color:' + C.link + ';text-decoration:none;">' + esc(text) + '</a>'; }
+
+    var rows = "";
+    if (d.mobile) rows += row("M", a("tel:" + digits(d.mobile), tidyPhone(d.mobile)) +
+      (d.showWa ? ' &nbsp;·&nbsp; ' + a("https://wa.me/" + digits(d.mobile).replace("+", ""), "WhatsApp") : ""));
+    if (d.office) rows += row("T", a("tel:" + digits(d.office), d.office));
+    if (d.email) rows += row("E", a("mailto:" + d.email, d.email));
+    rows += row("W", a(INIT.siteUrl, INIT.site));
+    if (d.showAddress && d.address) rows += row("A", esc(d.address));
+
+    var arabic = "";
+    if (d.showArabic && (d.nameAr || d.titleAr)) {
+      arabic = '<tr><td dir="rtl" style="' + F + 'font-size:13px;line-height:20px;color:' + C.title + ';padding:0 0 8px;text-align:left;">' +
+        '<span dir="rtl">' + esc(d.nameAr) + (d.nameAr && d.titleAr ? ' · ' : '') + esc(d.titleAr) + '</span></td></tr>';
+    }
+
+    return '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:separate;background:' + C.bg + ';border-radius:12px;' + F + 'max-width:560px;">' +
+      '<tr><td style="padding:22px 24px;vertical-align:middle;">' +
+        '<a href="' + esc(INIT.siteUrl) + '" style="text-decoration:none;"><img src="' + esc(C.logo) + '" width="170" height="53" alt="Nexora Real Estate" style="display:block;border:0;width:170px;height:53px;"></a>' +
+      '</td>' +
+      '<td style="padding:22px 0;vertical-align:middle;"><div style="width:1px;height:96px;background:' + C.rule + ';"></div></td>' +
+      '<td style="padding:22px 24px;vertical-align:middle;">' +
+        '<table cellpadding="0" cellspacing="0" border="0" role="presentation">' +
+          '<tr><td style="' + F + 'font-size:17px;line-height:22px;font-weight:bold;color:' + C.name + ';padding:0;">' + esc(d.name || "Your name") + '</td></tr>' +
+          '<tr><td style="' + F + 'font-size:13px;line-height:20px;color:' + C.title + ';padding:0 0 ' + (arabic ? '2' : '10') + 'px;">' + esc(d.title || "Nexora Real Estate") + '</td></tr>' +
+          arabic +
+          '<tr><td><table cellpadding="0" cellspacing="0" border="0" role="presentation">' + rows + '</table></td></tr>' +
+        '</table>' +
+      '</td></tr></table>';
+  }
+
+  function render() {
+    var d = read();
+    document.getElementById("sig-green").innerHTML = build(d, "green");
+    document.getElementById("sig-light").innerHTML = build(d, "light");
+    var hint = document.getElementById("s-mobile-hint"), t = tidyPhone(d.mobile);
+    hint.textContent = d.mobile && t !== d.mobile ? "Shown as " + t : "";
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+  }
+  form.addEventListener("input", render);
+  form.addEventListener("change", render);
+  render();
+
+  function say(msg) { status.textContent = msg; clearTimeout(say.t); say.t = setTimeout(function () { status.textContent = ""; }, 4000); }
+
+  // Copy as rich content, so it pastes with its colours and logo into Gmail / Outlook.
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copy-sig]");
+    if (b) {
+      var theme = b.getAttribute("data-copy-sig"), node = document.getElementById("sig-" + theme), html = build(read(), theme);
+      function bySelection() {
+        var r = document.createRange(); r.selectNodeContents(node);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        var ok = false; try { ok = document.execCommand("copy"); } catch (err) {}
+        s.removeAllRanges();
+        say(ok ? "Copied. Paste it into your email signature settings." : "Couldn't copy automatically: select the signature and press Ctrl+C.");
+      }
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        navigator.clipboard.write([new ClipboardItem({
+          "text/html": new Blob([html], { type: "text/html" }),
+          "text/plain": new Blob([node.innerText], { type: "text/plain" })
+        })]).then(function () { say("Copied. Paste it into your email signature settings."); }, bySelection);
+      } else bySelection();
+      return;
+    }
+    var dl = e.target.closest("[data-dl-sig]");
+    if (dl) {
+      var th = dl.getAttribute("data-dl-sig"), d = read();
+      var file = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Nexora signature</title></head><body style="margin:24px;">' + build(d, th) + '</body></html>';
+      var link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob([file], { type: "text/html" }));
+      link.download = "nexora-signature-" + th + "-" + (d.name || "staff").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".html";
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(function () { URL.revokeObjectURL(link.href); }, 2000);
+    }
+  });
+})();
+</script>
+
+ </main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
